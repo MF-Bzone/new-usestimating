@@ -22,11 +22,13 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-  images: {
-    unoptimized: true,},
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    formats: ["image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    qualities: [70, 75, 80, 82, 85],
+  },
   async headers() {
     return [
       {
