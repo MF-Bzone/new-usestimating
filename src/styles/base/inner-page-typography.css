@@ -1,0 +1,84 @@
+/* Shared foundation; route-specific rules are imported by their page entry points.
+   Phase 2: shared directives and order-sensitive rules remain here; route-local rules moved. */
+:root {
+  --us-type-hero: clamp(2.5rem, 3.9vw, 3.75rem); /* 40–60px */
+  --us-type-section: clamp(1.875rem, 2.65vw, 2.5rem); /* 30–40px */
+  --us-type-card: 1.125rem; /* 18px */
+  --us-type-hero-copy: 1.0625rem; /* 17px */
+  --us-type-body: 1rem; /* 16px */
+  --us-type-compact: .9375rem; /* 15px */
+  --us-type-breadcrumb: .875rem; /* 14px */
+  --us-type-label: .75rem; /* 12px */
+}
+
+:is(.route-projects, .route-trades, .route-services, .route-trade-detail,
+    .route-about, .route-contact, .route-quote, .route-request-quote,
+    .route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning) {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.route-trade-detail #trade-detail h1,
+.route-request-quote .inner-hero h1 {
+  font-size: var(--us-type-hero) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.034em !important;
+  font-weight: 850;
+  text-wrap: balance;
+}
+
+.route-trade-detail #trade-detail section h2,
+.route-request-quote section h2 {
+  font-size: var(--us-type-section) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.028em !important;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.route-trade-detail #trade-detail section h3,
+.route-trade-detail #trade-detail #related-trades a strong {
+  font-size: var(--us-type-card) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -.012em;
+  font-weight: 760;
+}
+
+.route-trade-detail #trade-detail section[aria-labelledby="trade-detail-title"] p,
+.route-request-quote .inner-hero > .container > p {
+  font-size: var(--us-type-hero-copy) !important;
+  line-height: 1.63 !important;
+  text-wrap: pretty;
+}
+
+.route-trade-detail #trade-detail :is(#trade-scope, #trade-deliverables, #related-trades) p,
+.route-trade-detail #trade-detail #trade-deliverables li {
+  font-size: var(--us-type-body) !important;
+  line-height: 1.65 !important;
+  text-wrap: pretty;
+}
+
+.route-trade-detail #trade-detail #trade-scope h3 + p,
+.route-trade-detail #trade-detail #related-trades a span span {
+  font-size: var(--us-type-compact) !important;
+  line-height: 1.55 !important;
+}
+
+.route-trade-detail #trade-detail nav[aria-label="Breadcrumb"],
+:is(.route-about, .route-contact, .route-quote, .route-request-quote,
+    .route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  .design-breadcrumb {
+  font-size: var(--us-type-breadcrumb) !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --us-type-hero: clamp(2.2rem, 8.8vw, 2.7rem); /* 35–43px */
+    --us-type-section: clamp(1.625rem, 6vw, 1.875rem); /* 26–30px */
+    --us-type-hero-copy: 1rem; /* 16px */
+    --us-type-breadcrumb: .8125rem; /* 13px */
+  }
+}

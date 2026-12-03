@@ -1,0 +1,118 @@
+/* Shared foundation; route-specific rules are imported by their page entry points.
+   Phase 2: shared directives and order-sensitive rules remain here; route-local rules moved. */
+:root {
+  --site-fixed-header-height: 76px;
+  --site-breadcrumb-clearance: 24px;
+  --site-breadcrumb-top: calc(var(--site-fixed-header-height) + var(--site-breadcrumb-clearance));
+}
+
+.route-request-quote .inner-hero,
+.route-request-quote .page-quote .inner-hero {
+  padding-top: var(--site-breadcrumb-top) !important;
+}
+
+.route-trade-detail nav[aria-label="Breadcrumb"] {
+  padding-top: var(--site-breadcrumb-clearance) !important;
+}
+
+:is(.route-services, .route-about, .route-contact, .route-quote,
+    .route-request-quote, .route-service-construction-cost-estimating,
+    .route-service-quantity-takeoff, .route-service-construction-scheduling,
+    .route-service-construction-planning) .design-breadcrumb,
+.route-trade-detail nav[aria-label="Breadcrumb"] {
+  line-height: 20px;
+}
+
+@media (max-width: 700px) {
+  :root { --site-breadcrumb-clearance: 16px; }
+}
+
+html {
+  container-type: inline-size;
+}
+
+:root {
+  --site-breadcrumb-gutter: max(40px, calc((100cqi - 1180px) / 2));
+}
+
+@media (max-width: 870px) {
+  :root { --site-breadcrumb-gutter: max(27px, calc((100cqi - 760px) / 2)); }
+}
+
+@media (max-width: 620px) {
+  :root { --site-breadcrumb-gutter: 19px; }
+}
+
+@media (max-width: 375px) {
+  :root { --site-breadcrumb-gutter: 16px; }
+}
+
+.route-privacy .privacy-page .privacy-hero,
+.route-work-samples .ws-page .ws-hero {
+  padding-top: var(--site-breadcrumb-top) !important;
+}
+
+.route-work-samples .ws-hero-inner .ws-hero-copy { align-self: start; }
+
+:is(.route-projects, .route-trades) {
+  --site-crumb-local-gutter: max(42px, calc((100cqi - 1280px) / 2));
+}
+
+@media (max-width: 1050px) {
+  :is(.route-projects, .route-trades) { --site-crumb-local-gutter: 22px; }
+}
+
+@media (max-width: 600px) {
+  :is(.route-projects, .route-trades) { --site-crumb-local-gutter: 15px; }
+}
+
+.route-trade-detail { --site-crumb-local-gutter: max(36px, calc((100cqi - 1280px) / 2)); }
+
+@media (max-width: 680px) {
+  .route-trade-detail { --site-crumb-local-gutter: 18px; }
+}
+
+.route-privacy { --site-crumb-local-gutter: max(30px, calc((100cqi - 1150px) / 2)); }
+
+@media (max-width: 850px) {
+  .route-privacy { --site-crumb-local-gutter: 22px; }
+}
+
+@media (max-width: 650px) {
+  .route-privacy { --site-crumb-local-gutter: 18px; }
+}
+
+.route-work-samples { --site-crumb-local-gutter: max(32px, calc((100cqi - 1170px) / 2)); }
+
+@media (max-width: 760px) {
+  .route-work-samples { --site-crumb-local-gutter: 22px; }
+}
+
+@media (max-width: 550px) {
+  .route-work-samples { --site-crumb-local-gutter: 16px; }
+}
+
+.route-trade-detail main nav[aria-label="Breadcrumb"],
+.route-privacy .privacy-hero .privacy-breadcrumb,
+.route-work-samples .ws-hero .ws-breadcrumb {
+  position: relative;
+  inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  :root { --site-breadcrumb-gutter: max(27px, calc((100cqi - 640px) / 2)); }
+}
+
+@media (min-width: 871px) and (max-width: 1023px) {
+  :root { --site-breadcrumb-gutter: max(40px, calc((100cqi - 768px) / 2)); }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root { --site-breadcrumb-gutter: max(40px, calc((100cqi - 1024px) / 2)); }
+}
+
+@media (max-width: 360px) {
+  .route-trade-detail { --site-crumb-local-gutter: 15px; }
+}

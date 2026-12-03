@@ -1,0 +1,29 @@
+/* Shared foundation; route-specific rules are imported by their page entry points.
+   Phase 2: shared directives and order-sensitive rules remain here; route-local rules moved. */
+:root {
+  --site-inner-hero-target: clamp(340px, 25vw, 386px);
+}
+
+@media (min-width: 901px) {
+  .route-projects .pv6-intro {
+    min-block-size: 0;
+    align-items: flex-end;
+    padding-block: clamp(18px, 1.8vw, 24px) clamp(22px, 2.2vw, 30px);
+  }
+
+  .route-trades .tv6-hero {
+    min-block-size: var(--site-inner-hero-target);
+  }
+
+  .route-services .shero {
+    min-block-size: calc(var(--site-fixed-header-height, 76px) + var(--site-inner-hero-target));
+  }
+}
+
+@media (max-width: 900px) {
+  .route-projects .pv6-intro,
+  .route-trades .tv6-hero,
+  .route-services .shero {
+    min-block-size: 0;
+  }
+}

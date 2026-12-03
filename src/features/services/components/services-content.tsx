@@ -1,0 +1,275 @@
+/* Generated JSX from the accepted HTML design snapshot.
+   Semantic content and illustrations are preserved; forms and navigation are React components. */
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Calculator, ClipboardCheck, ClipboardList, Layers3, LineChart, Monitor, PencilRuler, ShieldCheck, Send } from "lucide-react";
+import ServiceShowcaseCarousel from "@/features/services/components/service-showcase-carousel";
+import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
+
+export default function ServicesContent() {
+  return (
+    <>
+      <main className={"services-page"} id={"top"}>
+        <section aria-labelledby={"services-title"} className={"shero"}>
+          <div className={"container shero-grid"}>
+            <div className={"shero-copy"}>
+              <nav aria-label={"Breadcrumb"} className={"design-breadcrumb"}>
+                <Link href={"/"} prefetch={false}>
+                  {"Home"}
+                </Link>
+                <span aria-hidden={"true"}>{"/"}</span>
+                <span aria-current={"page"}>{"Services"}</span>
+              </nav>
+              <div className={"shero-marker"}>
+                {"US ESTIMATING / SERVICES DIRECTORY"}
+              </div>
+              <h1 id={"services-title"}>
+                {
+                  "\n              From the drawing set to a clearer decision.\n            "
+                }
+              </h1>
+              <p>
+                {
+                  "\n              Estimating, measured takeoffs, schedules and planning\n              support—organized around the information construction teams\n              actually need.\n            "
+                }
+              </p>
+            </div>
+            <div className="shero-graphic shero-graphic--image">
+              <ImageLoadingPlaceholder />
+              <Image
+                src="/visuals/services-technical-hero.webp"
+                alt="Technical illustration of an office-building cutaway with structural steel, concrete, blueprints, measuring equipment, takeoff documents and a construction schedule"
+                width={1586}
+                height={992}
+                preload
+                sizes="(max-width: 870px) 100vw, (max-width: 1260px) 48vw, 550px"
+                quality={80}
+                draggable={false}
+                className="shero-graphic-image"
+              />
+            </div>
+          </div>
+        </section>
+        <section
+          aria-labelledby="service-options-heading"
+          className="services-core"
+          id="disciplines"
+        >
+          <div className="container">
+            <div className="sov-intro">
+              <div>
+                <span className="s-meta">FOUR CORE SERVICES</span>
+                <h2 id="service-options-heading">
+                  Find the right kind of project support.
+                </h2>
+              </div>
+              <p>
+                Explore our core services, compare typical deliverables, and
+                open the right service for your project.
+              </p>
+            </div>
+            <ServiceShowcaseCarousel />
+          </div>
+        </section>
+        <section
+          aria-labelledby={"cap-title"}
+          className={"services-additional"}
+        >
+          <div className={"container"}>
+            <div className={"s-section-head"}>
+              <div>
+                <span className={"s-meta"}>
+                  {"BEYOND THE FOUR CORE SERVICES"}
+                </span>
+                <h2 id={"cap-title"}>
+                  {
+                    "\n                Additional capabilities. Same attention to scope.\n              "
+                  }
+                </h2>
+              </div>
+              <p>
+                {
+                  "\n              We also offer specialized consulting and construction support.\n              Availability and the exact scope are confirmed for each enquiry.\n            "
+                }
+              </p>
+            </div>
+            <div className={"cap-grid"}>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <Calculator size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Budget Estimating"}</h3>
+                <p>
+                  {
+                    "\n                Budget development for early decisions and financing\n                discussions.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <LineChart size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Cost Controls"}</h3>
+                <p>
+                  {
+                    "\n                Construction-stage estimating, tracking, documentation and\n                oversight support.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <Layers3 size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Value Engineering"}</h3>
+                <p>
+                  {
+                    "\n                Reviewing scope and alternatives to understand potential cost\n                and delivery implications.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <ClipboardList size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Construction Management"}</h3>
+                <p>
+                  {
+                    "\n                Project management support, including coordination across phases\n                and teams.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <PencilRuler size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Construction Designing"}</h3>
+                <p>
+                  {
+                    "\n                Design-stage coordination with attention to cost, schedule and\n                requirements; confirm exact design scope with the team.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <ClipboardCheck size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Field Inspections & Document Controls"}</h3>
+                <p>
+                  {
+                    "\n                Field verification and information-management support, where\n                engaged.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <Monitor size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Software Consulting"}</h3>
+                <p>
+                  {
+                    "\n                Estimating software and workflow guidance for project teams.\n              "
+                  }
+                </p>
+              </div>
+              <div className={"cap-row"}>
+                <span aria-hidden={"true"} className={"cap-icon"}>
+                  <ShieldCheck size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{"Expert Witness & Cost Validation"}</h3>
+                <p>
+                  {
+                    "\n                Specialist estimating and cost-opinion support, subject to\n                project requirements.\n              "
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          aria-labelledby={"trade-teaser-title"}
+          className={"trade-teaser"}
+          id={"trade-divisions"}
+        >
+          <div className={"container"}>
+            <div className={"trade-teaser-layout"}>
+              <div>
+                <span className={"s-meta"}>{"TRADE & DIVISION COVERAGE"}</span>
+                <h2 id={"trade-teaser-title"}>
+                  {
+                    "\n                One set of drawings. Many different scopes.\n              "
+                  }
+                </h2>
+                <p>
+                  {
+                    "\n                From sitework and concrete to mechanical, electrical and the\n                building envelope, explore the construction divisions that can\n                be measured and estimated individually or together.\n              "
+                  }
+                </p>
+                <Link
+                  className={"trade-teaser-link"}
+                  href={"/trades"}
+                  prefetch={false}
+                >
+                  {"Explore all 20 trade categories\n                "}
+                  <span aria-hidden={"true"}></span>
+                </Link>
+              </div>
+              <div
+                aria-label={"Examples of construction trade categories"}
+                className={"trade-teaser-visual"}
+              >
+                <div className={"teaser-header"}>
+                  {"\n                DIVISION INDEX "}
+                  <span>{"20 CATEGORIES"}</span>
+                </div>
+                <div>
+                  <span>{"01"}</span>
+                  <strong>{"Concrete & structural work"}</strong>
+                  <small>{"Foundations / framing"}</small>
+                </div>
+                <div>
+                  <span>{"02"}</span>
+                  <strong>{"Building envelope"}</strong>
+                  <small>{"Roofing / waterproofing"}</small>
+                </div>
+                <div>
+                  <span>{"03"}</span>
+                  <strong>{"Mechanical & electrical"}</strong>
+                  <small>{"Systems / equipment"}</small>
+                </div>
+                <div>
+                  <span>{"04"}</span>
+                  <strong>{"Finishes & interiors"}</strong>
+                  <small>{"Drywall / doors / flooring"}</small>
+                </div>
+                <div className={"teaser-footer"}>
+                  Browse the complete, searchable directory <span aria-hidden="true" className="site-inline-icon"><ArrowRight size={15} strokeWidth={1.8} /></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className={"service-close"}>
+          <div className={"container service-close-panel"}>
+            <div>
+              <span className={"s-meta"}>{"NEXT STEP"}</span>
+              <h2>{"Have drawings to review?"}</h2>
+              <p>
+                {
+                  "\n              Send the plans or a cloud-sharing link. Our team will review the\n              requested scope before preparing a custom proposal.\n            "
+                }
+              </p>
+            </div>
+            <Link
+              className={"button button-primary"} data-ui-press="button"
+              href={"/request-quote"}
+              prefetch={false}
+            >
+              {"Request a Project Quote\n            "}
+              <Send size={18} strokeWidth={1.8} aria-hidden="true" className="site-action-icon" />
+            </Link>
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}
