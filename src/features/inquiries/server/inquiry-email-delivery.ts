@@ -17,9 +17,7 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const mailbox = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;
 const validMailbox = (value: unknown): value is string => typeof value === "string" && value.length <= 254 && mailbox.test(value);
 const sender = /^(?:[^<>\r\n]+ <)?[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@notifications\.usestimating\.com>?$/i;
-
 export type DispatchConfig = { apiKey: string; from: string; notifyTo: string; replyTo: string };
-
 export function readProviderConfig(env: NodeJS.ProcessEnv): DispatchConfig | null {
   const apiKey = env.RESEND_API_KEY?.trim(), from = env.RESEND_FROM?.trim();
   const notifyTo = env.RESEND_NOTIFY_TO?.trim(), replyTo = env.RESEND_REPLY_TO_EMAIL?.trim();
@@ -28,12 +26,10 @@ export function readProviderConfig(env: NodeJS.ProcessEnv): DispatchConfig | nul
   if (from.includes("<") !== from.endsWith(">")) return null;
   return { apiKey, from, notifyTo, replyTo };
 }
-
 export function readDispatchConfig(env: NodeJS.ProcessEnv): DispatchConfig | null {
   if (!env.RESEND_WEBHOOK_SECRET?.startsWith("whsec_") && !(env.NODE_ENV === "development" && env.INQUIRY_EMAIL_ALLOW_UNTRACKED_LOCAL_TEST === "true")) return null;
   return readProviderConfig(env);
 }
-
 export function authorizeWorker(header: string | null, secret: string | undefined, nowSeconds = Math.floor(Date.now() / 1000)) {
   if (!secret || !/^[0-9a-f]{64}$/i.test(secret) || !header) return false;
   const signed = /^Dispatch v1\.(\d{10})\.([0-9a-f]{64})$/.exec(header);
@@ -44,23 +40,17 @@ export function authorizeWorker(header: string | null, secret: string | undefine
     const timestamp = Number(signed[1]);
     if (timestamp < nowSeconds - 300 || timestamp > nowSeconds + 30) return false;
     const expected = createHmac("sha256", secret).update(`usestimating:inquiry-email-dispatch:v1:${signed[1]}`, "utf8").digest();
-    return timingSafeEqual(new Uint8Array(Buffer.from(signed[2], "hex")), new Uint8Array(expected));
+    return timingSafeEqual(Buffer.from(signed[2], "hex"), expected);
   }
   // Preserve existing manual worker invocation; never queue this bearer in pg_net.
   const expected = Buffer.from(`Bearer ${secret}`), actual = Buffer.from(header);
-  return actual.length === expected.length && timingSafeEqual(new Uint8Array(actual), new Uint8Array(expected));
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
-
 export type EmailJob = {
-  id: string;
-  contact_inquiry_id: string | null;
-  quote_request_id: string | null;
+  id: string; contact_inquiry_id: string | null; quote_request_id: string | null;
   message_kind: "internal_notification" | "customer_acknowledgement";
-  template_key: string;
-  idempotency_key: string;
-  attempt_count: number;
+  template_key: string; idempotency_key: string; attempt_count: number;
 };
-
 export function validateJob(value: unknown): value is EmailJob {
   if (!value || typeof value !== "object") return false;
   const j = value as EmailJob;
@@ -71,41 +61,13 @@ export function validateJob(value: unknown): value is EmailJob {
   const kind = contact ? "contact" : "quote", branch = j.message_kind === "internal_notification" ? "internal" : "customer";
   return j.template_key === `${kind}_${branch}_v3` && j.idempotency_key === `inquiry/${kind}/${contact ? j.contact_inquiry_id : j.quote_request_id}/${branch}/v3`;
 }
-
 const textField = (value: unknown, max: number) => typeof value === "string" && value.length <= max ? value : undefined;
 const optionalPhone = (v: unknown) => textField(v, 40);
 const oneOf = (v: unknown, options: readonly string[]) => typeof v === "string" && options.includes(v) ? v : undefined;
 const fileLimit = 4 * 1024 * 1024;
-const fileTypes: Record<string, string> = {
-  pdf: "application/pdf",
-  dwg: "application/acad",
-  dxf: "application/dxf",
-  xls: "application/vnd.ms-excel",
-  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  zip: "application/zip",
-  doc: "application/msword",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  png: "image/png",
-  webp: "image/webp",
-  tif: "image/tiff",
-  tiff: "image/tiff",
-};
-
-export type StoredAttachment = {
-  original_name: string;
-  object_path: string;
-  content_type: string;
-  size_bytes: number;
-};
-
-export type EmailAttachment = {
-  filename: string;
-  content: string;
-  content_type: string;
-};
-
+const fileTypes: Record<string, string> = { pdf: "application/pdf", dwg: "application/acad", dxf: "application/dxf", xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", zip: "application/zip", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", tif: "image/tiff", tiff: "image/tiff" };
+export type StoredAttachment = { original_name: string; object_path: string; content_type: string; size_bytes: number };
+export type EmailAttachment = { filename: string; content: string; content_type: string };
 export function validateAttachments(parent: string, value: unknown): StoredAttachment[] {
   if (!Array.isArray(value) || value.length > 10) throw new Error("invalid_attachment_metadata");
   let total = 0;
@@ -123,7 +85,6 @@ export function validateAttachments(parent: string, value: unknown): StoredAttac
     return a;
   });
 }
-
 export async function loadEmailAttachments(metadata: StoredAttachment[], download: (path: string, signal: AbortSignal) => Promise<Blob>): Promise<EmailAttachment[]> {
   const signal = AbortSignal.timeout(12000);
   return Promise.all(metadata.map(async a => {
@@ -132,7 +93,6 @@ export async function loadEmailAttachments(metadata: StoredAttachment[], downloa
     return { filename: a.original_name, content: Buffer.from(await blob.arrayBuffer()).toString("base64"), content_type: a.content_type };
   }));
 }
-
 function documentLink(value: unknown): string | undefined {
   if (value == null || value === "") return undefined;
   if (typeof value !== "string" || value.length > 4096 || /[\r\n]/.test(value)) throw new Error("invalid_document_link");
@@ -140,7 +100,6 @@ function documentLink(value: unknown): string | undefined {
   if (url.protocol !== "https:" || !url.hostname || url.username || url.password) throw new Error("invalid_document_link");
   return value;
 }
-
 export function prepareEmail(job: EmailJob, row: Record<string, unknown>, config: DispatchConfig, attachments: EmailAttachment[] = [], priorDigest?: string) {
   const kind = job.contact_inquiry_id ? "contact" : "quote";
   const parent = job.contact_inquiry_id ?? job.quote_request_id;
@@ -181,14 +140,8 @@ export function prepareEmail(job: EmailJob, row: Record<string, unknown>, config
   // Hash the exact wire body, including attachment bytes and recipient. Never persist the body.
   const serialize = (template: typeof current, inlineLogo?: typeof inlineBrandLogoV6 | typeof inlineBrandLogoV8) => {
     const outgoingAttachments = inlineLogo ? [...attachments, inlineLogo] : attachments;
-    const body = JSON.stringify({
-      from: config.from,
-      to: [internal ? config.notifyTo : row.email],
-      reply_to: internal ? row.email : config.replyTo,
-      ...template,
-      ...(outgoingAttachments.length ? { attachments: outgoingAttachments } : {}),
-      tags: [{ name: "inquiry_job", value: job.id }],
-    });
+    const body = JSON.stringify({ from: config.from, to: [internal ? config.notifyTo : row.email], reply_to: internal ? row.email : config.replyTo, ...template,
+      ...(outgoingAttachments.length ? { attachments: outgoingAttachments } : {}), tags: [{ name: "inquiry_job", value: job.id }] });
     return { body, digest: sha256(body) };
   };
   // New sends use the branded renderer; retries reproduce their original payload.
@@ -214,32 +167,12 @@ export function prepareEmail(job: EmailJob, row: Record<string, unknown>, config
   }
   return preferred;
 }
-
-export type SendOutcome = {
-  outcome: "accepted" | "retry" | "failed_permanent" | "ambiguous";
-  providerId?: string;
-  errorCode?: string;
-  retryAfter?: number;
-  stop?: boolean;
-};
-
+export type SendOutcome = { outcome: "accepted" | "retry" | "failed_permanent" | "ambiguous"; providerId?: string; errorCode?: string; retryAfter?: number; stop?: boolean };
 const retryDelay = (attempts: number) => Math.min(3600, 60 * 2 ** Math.min(attempts, 5));
-
 export async function sendPreparedEmail(config: DispatchConfig, job: EmailJob, body: string, transport: typeof fetch = fetch): Promise<SendOutcome> {
   try {
     // Use the documented REST endpoint for a real, abortable provider timeout.
-    const response = await transport("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${config.apiKey}`,
-        "Content-Type": "application/json",
-        "Idempotency-Key": job.idempotency_key,
-      },
-      body,
-      signal: AbortSignal.timeout(15000),
-      redirect: "error",
-      cache: "no-store",
-    });
+    const response = await transport("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json", "Idempotency-Key": job.idempotency_key }, body, signal: AbortSignal.timeout(15000), redirect: "error", cache: "no-store" });
     if (response.ok) {
       const data: unknown = await response.json();
       const id = (data as { id?: unknown } | null)?.id;
@@ -263,18 +196,11 @@ export async function sendPreparedEmail(config: DispatchConfig, job: EmailJob, b
 }
 
 export const supportedEvents = new Set(["email.sent", "email.delivered", "email.delivery_delayed", "email.bounced", "email.complained", "email.suppressed", "email.failed"]);
-
 export function webhookMetadata(value: unknown, signedId: string, raw: string) {
   if (!value || typeof value !== "object") throw new Error("invalid_event");
   const e = value as { type?: unknown; created_at?: unknown; data?: { email_id?: unknown } };
   if (typeof e.type !== "string") throw new Error("invalid_event");
   if (!supportedEvents.has(e.type)) return null;
   if (!/^[A-Za-z0-9_-]{1,255}$/.test(signedId) || typeof e.data?.email_id !== "string" || !uuid.test(e.data.email_id) || typeof e.created_at !== "string" || !Number.isFinite(Date.parse(e.created_at))) throw new Error("invalid_event");
-  return {
-    p_svix_id: signedId,
-    p_provider_email_id: e.data.email_id,
-    p_event_type: e.type,
-    p_event_created_at: new Date(e.created_at).toISOString(),
-    p_payload_sha256: sha256(raw),
-  };
+  return { p_svix_id: signedId, p_provider_email_id: e.data.email_id, p_event_type: e.type, p_event_created_at: new Date(e.created_at).toISOString(), p_payload_sha256: sha256(raw) };
 }

@@ -35,7 +35,7 @@ export async function dispatchInquiryEmails(config: DispatchConfig) {
     // Only read from the private bucket and only the exact inquiry's validated paths.
     // A temporary storage failure leaves the claim to expire; no provider call occurred.
     const attachments = await loadEmailAttachments(metadata, async (path, signal) => {
-      const { data, error } = await db.storage.from("quote-documents").download(path, { signal } as Parameters<ReturnType<typeof db.storage.from>["download"]>[1]);
+      const { data, error } = await db.storage.from("quote-documents").download(path, {}, { signal, cache: "no-store" });
       if (error || !data) throw new Error("attachment_download_failed");
       return data;
     });
