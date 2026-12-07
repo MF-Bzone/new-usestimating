@@ -115,9 +115,30 @@ graphify-out/.needs_update
 .cursor/debug.log
 .aider*
 
-# Internal development artifacts (kept in the original baseline checkout)
-/graphify-out/
-/.agents/
-/scripts/test-inquiry-email.cjs
-/scripts/test-inquiry-local-dispatch.cjs
-/scripts/test-production-proxy.cjs
+# Local testing scripts and test suites
+scripts/test-*
+scripts/benchmark-*
+scripts/audit-*
+tests/
+__tests__/
+*.test.*
+*.spec.*
+.playwright-mcp/
+
+# Local AI development tools and agents
+.agents/
+.agent/
+.codex/
+.claude/
+.cursor/
+.github/agents/
+.github/prompts/
+.github/instructions/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.mcp.json
+
+# Graphify generated output
+graphify-out/

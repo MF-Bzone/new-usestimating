@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { adminDb } from "@/lib/supabase";
+import { adminDb, downloadQuoteDocument } from "@/lib/supabase";
 import { prepareEmail, sendPreparedEmail, validateJob, validateAttachments, loadEmailAttachments, type DispatchConfig } from "./inquiry-email-delivery";
 
 // Small bounded runs: each claim has its own fencing ID and a 120-second lease.
@@ -34,11 +34,7 @@ export async function dispatchInquiryEmails(config: DispatchConfig) {
     catch { await failPreparation(); continue; }
     // Only read from the private bucket and only the exact inquiry's validated paths.
     // A temporary storage failure leaves the claim to expire; no provider call occurred.
-    const attachments = await loadEmailAttachments(metadata, async (path, signal) => {
-      const { data, error } = await db.storage.from("quote-documents").download(path, { signal } as Parameters<ReturnType<typeof db.storage.from>["download"]>[1]);
-      if (error || !data) throw new Error("attachment_download_failed");
-      return data;
-    });
+    const attachments = await loadEmailAttachments(metadata, downloadQuoteDocument);
     let priorDigest: string | undefined;
     if (job.attempt_count > 0) {
       const prior = await db.from("inquiry_email_jobs").select("payload_sha256").eq("id", job.id).abortSignal(dbSignal()).maybeSingle();
