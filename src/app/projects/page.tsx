@@ -6,9 +6,9 @@ import ProjectsContent from "@/features/projects/projects-content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Construction Estimating Project Examples",
+  title: "Construction Estimating Project Portfolio",
   description:
-    "Explore illustrative residential, commercial, and industrial examples of construction estimating, including sample values and scope.",
+    "Explore representative residential, commercial, and industrial construction estimating project experience.",
   path: "/projects",
   index: false,
 });
