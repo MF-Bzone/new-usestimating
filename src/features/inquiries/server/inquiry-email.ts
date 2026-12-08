@@ -20,7 +20,7 @@ export async function dispatchInquiryEmails(config: DispatchConfig) {
     counts.claimed++;
     const isContact = !!job.contact_inquiry_id;
     const table = isContact ? "contact_inquiries" : "quote_requests";
-    const fields = isContact ? (job.message_kind === "customer_acknowledgement" ? "id,reference,email" : "id,reference,email,full_name,phone,topic,message") : "id,reference,email,full_name,phone,project_name,scope,trades,document_link,notes,attachments,documents_deleted_at";
+    const fields = isContact ? (job.message_kind === "customer_acknowledgement" ? "id,reference,email,created_at" : "id,reference,email,created_at,full_name,phone,topic,message") : "id,reference,email,created_at,full_name,phone,project_name,scope,trades,document_link,notes,attachments,documents_deleted_at";
     const result = await db.from(table).select(fields).eq("id", job.contact_inquiry_id ?? job.quote_request_id!).abortSignal(dbSignal()).maybeSingle();
     if (result.error) throw new Error("inquiry_read_failed");
     const row = (result.data ?? {}) as unknown as Record<string, unknown>;

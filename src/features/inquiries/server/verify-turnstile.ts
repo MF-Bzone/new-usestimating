@@ -15,13 +15,13 @@ export async function verifyTurnstile(
   token: string,
   action: "contact" | "quote",
   hostname: string,
-): Promise<"verified" | "invalid" | "unavailable"> {
-  if (!token || token.length > 2048 || /[^\x21-\x7e]/.test(token))
-    return "invalid";
+): Promise<"verified" | "missing_token" | "invalid_token" | "expired_or_duplicate" | "hostname_mismatch" | "action_mismatch" | "missing_configuration" | "provider_error" | "connectivity_error"> {
+  if (!token) return "missing_token";
+  if (token.length > 2048 || /[^\x21-\x7e]/.test(token)) return "invalid_token";
 
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
-  if (!siteKey || !secret) return "unavailable";
+  if (!siteKey || !secret) return "missing_configuration";
   const testSite = dummySite.test(siteKey);
   const testSecret = dummySecret.test(secret);
   const localTest =
@@ -32,7 +32,7 @@ export async function verifyTurnstile(
       hostname === "[::1]") &&
     testSite &&
     testSecret;
-  if ((testSite || testSecret) && !localTest) return "unavailable";
+  if ((testSite || testSecret) && !localTest) return "missing_configuration";
 
   try {
     const response = await fetch(siteverify, {
@@ -42,12 +42,13 @@ export async function verifyTurnstile(
       cache: "no-store",
       redirect: "error",
     });
-    if (!response.ok) return "unavailable";
+    if (!response.ok) return "provider_error";
     const parsed = responseSchema.safeParse(await response.json());
-    if (!parsed.success) return "unavailable";
+    if (!parsed.success) return "provider_error";
     const result = parsed.data;
     if (!result.success) {
       const errors = result["error-codes"] ?? [];
+      if (errors.includes("timeout-or-duplicate")) return "expired_or_duplicate";
       return errors.some((code) =>
         [
           "missing-input-secret",
@@ -55,8 +56,8 @@ export async function verifyTurnstile(
           "internal-error",
         ].includes(code),
       )
-        ? "unavailable"
-        : "invalid";
+        ? "provider_error"
+        : "invalid_token";
     }
     // Cloudflare's dummy success response intentionally omits action.
     if (
@@ -65,10 +66,10 @@ export async function verifyTurnstile(
       result.action === undefined
     )
       return "verified";
-    return result.hostname === hostname && result.action === action
-      ? "verified"
-      : "invalid";
+    if (result.hostname !== hostname) return "hostname_mismatch";
+    if (result.action !== action) return "action_mismatch";
+    return "verified";
   } catch {
-    return "unavailable";
+    return "connectivity_error";
   }
 }
