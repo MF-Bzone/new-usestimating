@@ -1,7 +1,7 @@
 {
   "name": "us-estimating-nextjs",
   "private": true,
-  "version": "0.3.6",
+  "version": "0.3.7",
   "main": "next.config.ts",
   "scripts": {
     "dev": "next dev --webpack",

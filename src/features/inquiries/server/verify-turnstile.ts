@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { readTurnstileSiteKey } from "./turnstile-config";
 
 const siteverify = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const dummySite = /^(?:1x0{20}(?:AA|BB)|2x0{20}(?:AB|BB)|3x0{20}FF)$/;
@@ -19,7 +20,7 @@ export async function verifyTurnstile(
   if (!token) return "missing_token";
   if (token.length > 2048 || /[^\x21-\x7e]/.test(token)) return "invalid_token";
 
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
+  const siteKey = readTurnstileSiteKey();
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   if (!siteKey || !secret) return "missing_configuration";
   const testSite = dummySite.test(siteKey);

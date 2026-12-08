@@ -13,6 +13,11 @@ require.extensions[".ts"] = (module, filename) => module._compile(ts.transpileMo
   { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } },
 ).outputText, filename);
 const { verifyTurnstile } = require(path.join(__dirname, "..", "src", "features", "inquiries", "server", "verify-turnstile.ts"));
+const { readTurnstileSiteKey } = require(path.join(__dirname, "..", "src", "features", "inquiries", "server", "turnstile-config.ts"));
+assert.equal(readTurnstileSiteKey({ TURNSTILE_SITE_KEY: "preferred", NEXT_PUBLIC_TURNSTILE_SITE_KEY: "fallback" }), "preferred");
+assert.equal(readTurnstileSiteKey({ NEXT_PUBLIC_TURNSTILE_SITE_KEY: "fallback" }), "fallback");
+assert.equal(readTurnstileSiteKey({}), null);
+delete process.env.TURNSTILE_SITE_KEY;
 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "real-site-key-fixture";
 process.env.TURNSTILE_SECRET_KEY = "real-secret-fixture";
 const response = (data) => ({ ok: true, json: async () => data });
@@ -30,6 +35,10 @@ async function check(data, expected) {
   await check({ success: true, hostname: "dev.usestimating.com", action: "quote" }, "action_mismatch");
   global.fetch = async () => { throw new Error("offline"); };
   assert.equal(await verifyTurnstile("fixture-token", "contact", "dev.usestimating.com"), "connectivity_error");
+  process.env.TURNSTILE_SITE_KEY = "preferred-site-key-fixture";
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "";
+  await check({ success: true, hostname: "dev.usestimating.com", action: "contact" }, "verified");
+  delete process.env.TURNSTILE_SITE_KEY;
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
   assert.equal(await verifyTurnstile("fixture-token", "contact", "dev.usestimating.com"), "missing_configuration");
   console.log("Turnstile verification cases: PASS");
