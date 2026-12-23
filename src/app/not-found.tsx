@@ -13,7 +13,7 @@ export default function NotFound() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="relative isolate w-full overflow-hidden bg-[#f9f7f1] text-[#173b57]"
+      className="relative isolate w-full overflow-hidden bg-[#f9f7f1] text-[color:var(--us-charcoal)]"
     >
       {/* Homepage-style blueprint paper; decorative layers never intercept taps. */}
       <div
@@ -42,7 +42,7 @@ export default function NotFound() {
               404 / Page not found
             </div>
 
-            <h1 className="mt-5 max-w-[14ch] text-balance text-[clamp(2.5rem,4.7vw,4.65rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#173b57] sm:mt-6">
+            <h1 className="mt-5 max-w-[14ch] text-balance text-[clamp(2.5rem,4.7vw,4.65rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-[color:var(--us-charcoal)] sm:mt-6">
               We couldn’t find that{" "}
               <span className="text-[#d86618]">drawing.</span>
             </h1>
@@ -71,7 +71,7 @@ export default function NotFound() {
               <Link
                 href="/work-samples"
                 data-ui-press="button"
-                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#b7cbd7] bg-white/80 px-6 py-3 text-sm font-bold text-[#173b57] transition-[border-color,background-color,scale] duration-200 hover:border-[#739db4] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
+                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#b7cbd7] bg-white/80 px-6 py-3 text-sm font-bold text-[color:var(--us-charcoal)] transition-[border-color,background-color,scale] duration-200 hover:border-[#739db4] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
               >
                 View work samples
                 <ArrowUpRight

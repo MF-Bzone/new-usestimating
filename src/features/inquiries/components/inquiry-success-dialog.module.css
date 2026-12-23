@@ -69,7 +69,7 @@
 }
 .artwork { display: block; width: min(278px, 100%); height: auto; }
 .message { padding: 19px 18px 25px; text-align: center; }
-.message .title { margin: 0 0 7px; color: #173f59; font-size: clamp(23px, 4.3vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; }
+.message .title { margin: 0 0 7px; color: var(--us-charcoal); font-size: clamp(23px, 4.3vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; }
 .title:focus { outline: none; }
 .message p { width: 100%; max-width: none; margin: 0 auto; color: #476277; font-size: 14px; line-height: 1.55; }
 .email { display: block; margin-top: 5px; color: #173f59; font-weight: 650; overflow-wrap: anywhere; user-select: text; }

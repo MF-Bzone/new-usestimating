@@ -137,7 +137,7 @@
 .quote-main .form-panel h2,
 .quote-main .quote-form-title {
   letter-spacing: -0.025em;
-  color: #142f48;
+  color: var(--us-charcoal);
 }
 .quote-main .form-panel .form-intro {
   color: #536d80;
@@ -174,7 +174,7 @@
 }
 .quote-main .field label,
 .quote-main .document-method-heading label {
-  color: #294a65;
+  color: var(--us-charcoal);
   font-size: 12.5px;
   font-weight: 700;
 }

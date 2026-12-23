@@ -1,5 +1,5 @@
 .page {
-  --td-ink: #153c59;
+  --td-ink: var(--us-charcoal);
   --td-secondary: #526b7d;
   --td-line: #d8e5eb;
   --td-soft: #eef5f8;
@@ -16,7 +16,7 @@
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page a { text-decoration: none; }
 .page h1, .page h2, .page h3, .page p, .page figure { margin: 0; }
-.page h1, .page h2, .page h3 { color: #153750; line-height: 1.14; letter-spacing: -.035em; }
+.page h1, .page h2, .page h3 { color: var(--us-charcoal); line-height: 1.14; letter-spacing: -.035em; }
 .page h1 { font-size: clamp(36px, 4.55vw, 64px); font-weight: 850; overflow-wrap: anywhere; }
 .page h2 { font-size: clamp(27px, 2.85vw, 39px); font-weight: 810; }
 .page h3 { font-size: 18px; font-weight: 780; letter-spacing: -.025em; }
@@ -24,7 +24,7 @@
 .page a:focus-visible { outline: 3px solid #a75220; outline-offset: 4px; border-radius: 3px; }
 .container { width: min(1280px, calc(100% - 72px)); margin-inline: auto; }
 .breadcrumbs { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding: 27px 0 11px; font-size: 12px; color: #526b7d; }
-.breadcrumbs a { color: #235e84; font-weight: 720; }
+.breadcrumbs a { color: var(--us-green-dark); font-weight: 720; }
 .breadcrumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .breadcrumbs [aria-current] { font-weight: 760; color: #173d59; }
 .crumbDivider { color: #8da6b6; }
@@ -63,7 +63,7 @@
 .related { padding: 76px 0 86px; scroll-margin-top: 98px; }
 .relatedHead { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 24px; }
 .relatedHead p { margin-top: 9px; font-size: 14px; }
-.backLink { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 760; font-size: 13px; color: #235e84; white-space: nowrap; }
+.backLink { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 760; font-size: 13px; color: var(--us-green-dark); white-space: nowrap; }
 .backLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .relatedCard {

@@ -24,9 +24,9 @@
   .global-menu-toggle:hover { background-color: #edf4f8; border-color: #a5c3d5; }
 }
 .global-menu-toggle:active { background-color: #e1edf5; }
-.global-nav-link[data-section-active="true"] { color: #123b5c; }
+.global-nav-link[data-section-active="true"] { color: var(--us-green-dark); }
 .global-nav-link[data-section-active="true"]::after { right: 0; }
-.global-service-option[aria-current="page"] { background-color: #eff5f8; color: #164d73; }
+.global-service-option[aria-current="page"] { background-color: var(--us-green-soft); color: var(--us-green-dark); }
 .global-service-all { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .global-service-option strong { display: block; font-weight: 750; }
 .global-service-option small { display: block; margin-top: 3px; color: #58758a; font-size: 11px; font-weight: 500; }
@@ -98,7 +98,7 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: #193e59;
+  color: var(--us-charcoal);
   font-size: 15px;
   line-height: 1.35;
   font-weight: 680;

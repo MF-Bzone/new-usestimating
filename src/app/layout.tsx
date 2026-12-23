@@ -1,4 +1,5 @@
 import "./globals.css";
+import "@/styles/tokens.css";
 import "@/styles/base/site-navigation.css";
 import "@/styles/base/breadcrumb-alignment.css";
 import "@/styles/base/directory-hero-refinement.css";

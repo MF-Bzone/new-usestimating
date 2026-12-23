@@ -3,9 +3,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-estimate-navy: #102c49;
+  --color-estimate-navy: #102c49; /* technical legacy; do not use for new headlines */
   --color-estimate-blue: #1c507f;
-  --color-estimate-orange: #f18d42;
+  --color-estimate-orange: #f18d42; /* approved brand orange */
   --color-estimate-canvas: #f7f9fc;
   --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
 }
@@ -156,7 +156,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--blue);
+  color: var(--us-green-dark);
   font-weight: 800;
   letter-spacing: 0.16em;
   font-size: 11px;
@@ -402,8 +402,9 @@ img {
 
 .route-about .next-panel {
   border-radius: 16px;
-  background: linear-gradient(112deg, #f2f8fc, #fff9f3);
-  border: 1px solid #dfe9f1;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   padding: 37px 45px;
   display: flex;
   align-items: center;
@@ -684,7 +685,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--blue);
+  color: var(--us-green-dark);
   font-weight: 800;
   letter-spacing: 0.16em;
   font-size: 11px;
@@ -1091,7 +1092,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--blue);
+  color: var(--us-green-dark);
   font-weight: 800;
   letter-spacing: 0.16em;
   font-size: 11px;
@@ -1193,6 +1194,7 @@ img {
 }
 
 .route-home .hero-copy {
+  color: var(--us-charcoal);
   padding: 65px 0 76px;
   max-width: 590px;
 }
@@ -1209,9 +1211,9 @@ img {
   align-items: center;
   gap: 10px;
   font-weight: 800;
-  color: var(--blue);
+  color: var(--us-green-dark);
   font-size: 13px;
-  border-bottom: 1px solid rgba(34, 90, 135, 0.34);
+  border-bottom: 1px solid var(--us-line);
   padding-bottom: 5px;
   transition:
     color 0.2s,
@@ -1246,6 +1248,7 @@ img {
 }
 
 .route-home .services {
+  color: var(--us-charcoal);
   background: white;
 }
 
@@ -1340,6 +1343,7 @@ img {
 }
 
 .route-home .process {
+  color: var(--us-charcoal);
   background: var(--canvas);
 }
 
@@ -1373,12 +1377,13 @@ img {
   place-items: center;
   font-size: 14px;
   font-weight: 850;
-  color: var(--blue);
+  color: var(--us-green-dark);
   margin-bottom: 23px;
   box-shadow: 0 9px 20px #1342680a;
 }
 
 .route-home .testimonials {
+  color: var(--us-charcoal);
   background: #fff;
 }
 
@@ -1389,7 +1394,7 @@ img {
 }
 
 .route-home .quote {
-  border-top: 3px solid #e4ebf1;
+  border-top: 3px solid var(--us-line);
   padding: 30px 20px 0 0;
 }
 
@@ -1413,8 +1418,8 @@ img {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #eaf3f9;
-  color: var(--blue);
+  background: var(--us-green-soft);
+  color: var(--us-green-dark);
   font-size: 11px;
   font-weight: 850;
 }
@@ -1426,7 +1431,9 @@ img {
 
 .route-home .closing-panel {
   border-radius: 18px;
-  background: linear-gradient(108deg, #143c61 0%, #153d62 72%, #205481 100%);
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   overflow: hidden;
   position: relative;
   padding: 44px 51px;
@@ -1724,6 +1731,7 @@ img {
 }
 
 .route-home .pathways {
+  color: var(--us-charcoal);
   position: relative;
   z-index: 4;
   background: #fff;
@@ -1766,7 +1774,7 @@ img {
 }
 
 .route-home .pathway-arrow {
-  color: #1c689a;
+  color: var(--us-green-dark);
   font-size: 18px;
   align-self: flex-start;
   margin-left: auto;
@@ -2535,8 +2543,9 @@ img {
 
 .route-projects .next-panel {
   border-radius: 16px;
-  background: linear-gradient(112deg, #f2f8fc, #fff9f3);
-  border: 1px solid #dfe9f1;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   padding: 37px 45px;
   display: flex;
   align-items: center;
@@ -2611,7 +2620,7 @@ img {
 
 .route-projects {
   background: #fff;
-  color: #162f44;
+  color: var(--us-charcoal);
   overflow-x: hidden;
 }
 
@@ -2647,7 +2656,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--blue);
+  color: var(--us-green-dark);
   font-weight: 800;
   letter-spacing: 0.16em;
   font-size: 11px;
@@ -3228,8 +3237,8 @@ img {
 .route-quote .inner-hero {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(111deg, #102f4f, #17466a 67%, #1b5478) !important;
-  color: #fff;
+  background: linear-gradient(112deg, #ffffff 0%, #f9fbf8 62%, #fff8f0 100%) !important;
+  color: var(--us-charcoal);
   padding-top: clamp(120px, 11vw, 158px) !important;
   padding-bottom: clamp(53px, 6vw, 82px) !important;
   overflow: hidden;
@@ -3242,8 +3251,8 @@ img {
   max-width: 600px;
   margin-top: 29px;
   padding: 15px 19px 15px 15px;
-  border: 1px solid #b8d9f042;
-  background: #e7f5ff0c;
+  border: 1px solid var(--us-line);
+  background: var(--us-green-soft);
   border-radius: 11px;
   backdrop-filter: blur(5px);
 }
@@ -3254,15 +3263,15 @@ img {
   flex: none;
   display: grid;
   place-items: center;
-  background: #ffffff16;
-  border: 1px solid #ffffff2a;
-  color: #ffbb81;
+  background: var(--us-white);
+  border: 1px solid var(--us-line);
+  color: var(--us-green);
   border-radius: 9px;
 }
 
 .route-quote .quote-main {
   position: relative;
-  background: linear-gradient(120deg, #f6fafc, #eef5fa 55%, #f8fbfd) !important;
+  background: linear-gradient(120deg, #ffffff, #f4f7f3 55%, #ffffff) !important;
   padding-top: clamp(25px, 3vw, 45px) !important;
   padding-bottom: 88px !important;
 }
@@ -3344,8 +3353,8 @@ img {
 }
 
 .route-quote .rail-card {
-  background: linear-gradient(155deg, #143d61, #0e2d4b) !important;
-  border: 1px solid #285574;
+  background: linear-gradient(155deg, var(--us-dark-surface), var(--us-dark-surface-deep)) !important;
+  border: 1px solid #48524d;
   border-radius: 15px !important;
   padding: 27px 25px 26px !important;
   box-shadow: 0 17px 36px #12355019;
@@ -3672,8 +3681,9 @@ img {
 
 .route-service-detail .next-panel {
   border-radius: 16px;
-  background: linear-gradient(112deg, #f2f8fc, #fff9f3);
-  border: 1px solid #dfe9f1;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   padding: 37px 45px;
   display: flex;
   align-items: center;
@@ -3761,7 +3771,7 @@ img {
 
 .route-service-detail {
   background: #fff;
-  color: #162f44;
+  color: var(--us-charcoal);
   overflow-x: hidden;
 }
 
@@ -3904,7 +3914,7 @@ img {
   font-weight: 850;
   text-decoration: none;
   border-bottom: 2px solid #ef9d59;
-  color: #135e90;
+  color: var(--us-green-dark);
   padding: 12px 0;
 }
 
@@ -4106,8 +4116,9 @@ img {
 
 .route-services .next-panel {
   border-radius: 16px;
-  background: linear-gradient(112deg, #f2f8fc, #fff9f3);
-  border: 1px solid #dfe9f1;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   padding: 37px 45px;
   display: flex;
   align-items: center;
@@ -4192,7 +4203,7 @@ img {
   font-size: 10px;
   letter-spacing: 0.12em;
   font-weight: 850;
-  color: #346787;
+  color: var(--us-green-dark);
 }
 
 .route-services .shero {
@@ -4248,7 +4259,7 @@ img {
 }
 
 .route-services .services-additional {
-  background: #f7f9fb;
+  background: var(--us-surface-soft);
 }
 
 .route-services .cap-grid {
@@ -4271,9 +4282,11 @@ img {
 }
 
 .route-services .service-close-panel {
+  border: 1px solid var(--us-line);
   padding: 42px 48px;
-  background: #143d60;
-  color: #fff;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  color: var(--us-charcoal);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -4403,7 +4416,7 @@ img {
   font-size: 13px;
   font-weight: 850;
   text-decoration: none;
-  color: #175f94;
+  color: var(--us-green-dark);
   min-height: 46px;
   border-bottom: 2px solid #ff9e4a;
 }
@@ -4491,7 +4504,7 @@ img {
 }
 
 .route-services .services-core {
-  background: linear-gradient(#fff, #f9fbfd);
+  background: var(--us-white);
 }
 
 .route-services .cap-grid {
@@ -4526,9 +4539,9 @@ img {
   height: 48px;
   display: grid;
   place-items: center;
-  background: #eff6fa;
-  border: 1px solid #d7e9f2;
-  color: #2673a4;
+  background: var(--us-green-soft);
+  border: 1px solid var(--us-line);
+  color: var(--us-green-dark);
   border-radius: 11px;
 }
 
@@ -4626,8 +4639,9 @@ img {
 
 .route-testimonials .next-panel {
   border-radius: 16px;
-  background: linear-gradient(112deg, #f2f8fc, #fff9f3);
-  border: 1px solid #dfe9f1;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   padding: 37px 45px;
   display: flex;
   align-items: center;
@@ -4811,8 +4825,9 @@ img {
 
 .route-trades .next-panel {
   border-radius: 16px;
-  background: linear-gradient(112deg, #f2f8fc, #fff9f3);
-  border: 1px solid #dfe9f1;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
+  border: 1px solid var(--us-line);
   padding: 37px 45px;
   display: flex;
   align-items: center;
@@ -4887,7 +4902,7 @@ img {
 
 .route-trades {
   background: #fff;
-  color: #162f44;
+  color: var(--us-charcoal);
   overflow-x: hidden;
 }
 
@@ -5248,7 +5263,7 @@ body {
   min-width: 0;
   padding: 26px 30px;
   background: linear-gradient(125deg, #fff, #fafdff);
-  border: 1px solid #d9e6ee;
+  border: 1px solid var(--us-line);
   border-radius: 14px;
   box-shadow: 0 8px 20px rgba(20, 51, 75, 0.035);
   text-decoration: none;
@@ -5257,7 +5272,7 @@ body {
     box-shadow 260ms var(--motion-out),
     border-color 260ms,
     scale var(--ui-press-duration) var(--ui-feedback-ease);
-  color: #163750;
+  color: var(--us-charcoal);
 }
 
 .route-home .home-service-icon {
@@ -5265,8 +5280,8 @@ body {
   height: 44px;
   display: grid;
   place-items: center;
-  color: #2c6590;
-  background: #eaf4f9;
+  color: var(--us-green-dark);
+  background: var(--us-green-soft);
   border-radius: 11px;
   transition: transform 260ms var(--motion-out);
 }
@@ -5289,7 +5304,7 @@ body {
 .route-home .home-service-description {
   font-size: 13px;
   line-height: 1.62;
-  color: #536c7e;
+  color: var(--us-text-muted);
   max-width: 39ch;
   margin: 0;
 }
@@ -5299,7 +5314,7 @@ body {
   gap: 7px;
   align-items: center;
   margin-top: 18px;
-  color: #255d83;
+  color: var(--us-green-dark);
   font-weight: 800;
   font-size: 12px;
 }
@@ -5564,7 +5579,7 @@ body {
 .route-projects .pv6-intro-link {
   font-size: 12px;
   font-weight: 800;
-  color: #195779;
+  color: var(--us-green-dark);
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -5913,7 +5928,7 @@ body {
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.18em;
-  color: #1f5070;
+  color: var(--us-green-dark);
   text-transform: uppercase;
 }
 

@@ -193,7 +193,7 @@
 }
 
 .route-home .hero-copy h1 span {
-  color: var(--blue);
+  color: var(--us-charcoal);
 }
 
 .route-home .hero-copy h1 em {
@@ -210,8 +210,8 @@
 }
 
 .route-home .hero-text-link:hover {
-  color: #0e375c;
-  border-color: var(--orange-deep);
+  color: var(--us-orange-ink);
+  border-color: var(--us-orange-ink);
 }
 
 .route-home .hero-aside span {
@@ -466,49 +466,26 @@
   font-size: 18px;
   letter-spacing: -0.012em;
   line-height: 1.55;
-  color: #263d51;
+  color: var(--us-charcoal);
   font-weight: 560;
   margin: 0 0 24px;
   max-width: 500px;
 }
 
 .route-home .quote-person strong {
+  color: var(--us-charcoal);
   font-size: 12px;
   display: block;
 }
 
 .route-home .quote-person small {
-  color: #778a99;
+  color: var(--us-text-muted);
   font-size: 11px;
-}
-
-.route-home .closing-panel::before {
-  content: "";
-  position: absolute;
-  right: 32%;
-  top: -40px;
-  width: 230px;
-  height: 230px;
-  border: 1px solid #ffffff20;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 60px #ffffff06,
-    0 0 0 120px #ffffff03;
-}
-
-.route-home .closing-panel::after {
-  content: "";
-  height: 100%;
-  width: 6px;
-  background: var(--orange);
-  position: absolute;
-  left: 0;
-  top: 0;
 }
 
 .route-home .closing-panel h2 {
   font-size: clamp(25px, 2.45vw, 34px);
-  color: white;
+  color: var(--us-charcoal);
   margin: 0 0 8px;
 }
 
@@ -516,7 +493,7 @@
   font-size: 14px;
   max-width: 510px;
   margin: 0;
-  color: #cddae6;
+  color: var(--us-text-muted);
 }
 
 .route-home .closing-panel .button {
@@ -865,10 +842,7 @@
 }
 
 .route-home .hero-copy h1 em {
-  background: linear-gradient(100deg, #db651c, #b64513);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--us-orange-ink);
 }
 
 .route-home .hero-copy p {
@@ -881,7 +855,7 @@
 .route-home .hero-copy .eyebrow {
   font-size: 10px;
   letter-spacing: 0.135em;
-  color: #235f88;
+  color: var(--us-green-dark);
 }
 
 .route-home .hero-actions .hero-primary {
@@ -932,7 +906,7 @@
 
 .route-home .pathways-heading strong {
   font-family: Cabin, Inter, "Segoe UI", sans-serif;
-  color: #15344d;
+  color: var(--us-charcoal);
   font-size: 19px;
   letter-spacing: -0.03em;
 }
@@ -945,7 +919,7 @@
 .route-home .pathway > span:nth-child(2) {
   font-size: 13px;
   font-weight: 850;
-  color: #173850;
+  color: var(--us-charcoal);
   line-height: 1.3;
   min-width: 0;
 }
@@ -1356,8 +1330,8 @@
 .route-home .hero {
   background-color: var(--drawing-paper) !important;
   background-image:
-    linear-gradient(90deg, rgba(34, 105, 153, 0.065) 1px, transparent 1px),
-    linear-gradient(rgba(34, 105, 153, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, var(--us-grid-orange) 1px, transparent 1px),
+    linear-gradient(var(--us-grid-orange) 1px, transparent 1px),
     linear-gradient(110deg, rgba(252, 235, 200, 0.21), transparent 52%) !important;
   background-size:
     40px 40px,
@@ -1456,7 +1430,7 @@
   line-height: 1.1;
   letter-spacing: -0.045em;
   margin: 12px 0 14px;
-  color: #173c59;
+  color: var(--us-charcoal);
 }
 
 .route-home .estimating-proof-copy > p {
@@ -1483,7 +1457,7 @@
 }
 
 .route-home .proof-measures span {
-  color: #173d59;
+  color: var(--us-charcoal);
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.075em;
@@ -1772,7 +1746,7 @@
 }
 
 .route-home .samples h2 {
-  color: var(--navy);
+  color: var(--us-charcoal);
 }
 
 .route-home .samples .section-heading p {
@@ -1780,7 +1754,7 @@
 }
 
 .route-home .samples .eyebrow {
-  color: var(--blue);
+  color: var(--us-green-dark);
 }
 
 .route-home .samples .eyebrow::before {
@@ -1819,7 +1793,7 @@
 }
 
 .route-home .sample-body strong {
-  color: var(--navy);
+  color: var(--us-charcoal);
 }
 
 .route-home .sample-arrow::before {
@@ -2172,7 +2146,7 @@
 }
 
 .route-home .home-sample .sample-arrow {
-  color: #285e80;
+  color: var(--us-green-dark);
   transition: transform 220ms var(--motion-out);
 }
 
@@ -2198,7 +2172,7 @@
 }
 
 .route-home .quote-person small {
-  color: #5f7586;
+  color: var(--us-text-muted);
 }
 
 .route-home .story-permanent-action a,

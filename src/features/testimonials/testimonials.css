@@ -76,7 +76,7 @@
 }
 .testimonials-page .utr-hero-copy { min-width: 0; }
 .testimonials-page .utr-hero-copy h1 {
-  color: var(--utr-navy);
+  color: var(--us-charcoal);
   font-family: "Cabin", "Inter", "Segoe UI", sans-serif;
   font-weight: 790;
   font-size: clamp(43px, 5.25vw, 73px);
@@ -188,7 +188,7 @@
 .testimonials-page .utr-index-heading h2 {
   font: 780 clamp(29px, 3.25vw, 43px)/1.18 "Cabin", "Inter", "Segoe UI", sans-serif;
   letter-spacing: -.032em;
-  color: var(--utr-navy);
+  color: var(--us-charcoal);
   text-wrap: balance;
 }
 .testimonials-page .utr-section-heading p,
@@ -358,7 +358,7 @@
   display: block;
   font-size: 15px;
   line-height: 1.4;
-  color: var(--utr-navy);
+  color: var(--us-charcoal);
   font-weight: 850;
 }
 .testimonials-page .utr-person > span {
@@ -487,7 +487,7 @@
   font-size: 16px;
   font-weight: 800;
   line-height: 1.35;
-  color: #183c57;
+  color: var(--us-charcoal);
 }
 .testimonials-page .utr-entry-person small {
   display: block;
@@ -536,7 +536,7 @@
 
 /* Closing invitation: a continuous blue-gray surface, aligned with the page grid. */
 .testimonials-page .utr-next-step {
-  --utr-cta-surface: #f2f6f8;
+  --utr-cta-surface: var(--us-surface-soft);
   --utr-cta-action: #f3a150;
   --utr-cta-action-ink: #183149;
   padding: clamp(36px, 4vw, 56px) 0;
@@ -552,7 +552,7 @@
 .testimonials-page .utr-cta-copy { min-width: 0; }
 .testimonials-page .utr-cta-copy h2 {
   max-width: 29ch;
-  color: var(--utr-navy);
+  color: var(--us-charcoal);
   font: 760 clamp(28px, 2.8vw, 38px)/1.2 "Cabin", "Inter", sans-serif;
   letter-spacing: -.031em;
   text-wrap: balance;
@@ -594,7 +594,7 @@
 }
 .testimonials-page .utr-cta-textlink {
   padding: 10px 2px;
-  color: var(--utr-blue);
+  color: var(--us-green-dark);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }

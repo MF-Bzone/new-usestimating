@@ -7,10 +7,10 @@
   --deep: #0c233b;
   --blue: #1c507f;
   --blue-strong: #25649e;
-  --orange: #ff8c39;
+  --orange: var(--us-orange);
   --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
+  --canvas: var(--us-paper);
+  --text: var(--us-charcoal);
   --muted: #62778a;
   --line: #dce5ed;
   --ease: cubic-bezier(0.23, 0.8, 0.24, 1);

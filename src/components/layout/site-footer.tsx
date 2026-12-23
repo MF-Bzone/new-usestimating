@@ -18,11 +18,11 @@ const links = [
 ] as const;
 
 const interactionClass =
-  "rounded-sm transition-colors duration-200 motion-reduce:transition-none active:text-[#a34d17] " +
-  "hover:text-[#a34d17] hover:underline " +
+  "rounded-sm transition-colors duration-200 motion-reduce:transition-none active:text-[color:var(--us-orange-ink)] " +
+  "hover:text-[color:var(--us-orange-ink)] hover:underline " +
   "hover:underline-offset-4 " +
   "focus-visible:outline-none focus-visible:ring-2 " +
-  "focus-visible:ring-[#235e8c] " +
+  "focus-visible:ring-[var(--us-focus)] " +
   "focus-visible:ring-offset-2";
 
 const contactClass =
@@ -30,10 +30,10 @@ const contactClass =
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-1.5 flex items-center lg:mb-2.5 gap-2 text-[14px] font-bold text-[#173b57]">
+    <h2 className="mb-1.5 flex items-center lg:mb-2.5 gap-2 text-[14px] font-bold text-[color:var(--us-charcoal)]">
       <span
         aria-hidden="true"
-        className="h-3.5 w-[3px] shrink-0 rounded-full bg-[#ff973e]"
+        className="h-3.5 w-[3px] shrink-0 rounded-full bg-[var(--us-orange)]"
       />
       {children}
     </h2>
@@ -44,7 +44,7 @@ export default function SiteFooter() {
   return (
     <footer
       id="footer"
-      className="global-footer border-t border-[#c8d7e2] bg-[#e8eff4] text-[#405d72]"
+      className="global-footer border-t border-[var(--us-line)] bg-[var(--us-surface-soft)] text-[color:var(--us-text-muted)]"
     >
       <div className="shell-container">
         <div className="footer-primary-grid grid gap-y-3 py-4 sm:grid-cols-2 sm:gap-y-4 sm:py-5 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:py-7">
@@ -52,7 +52,7 @@ export default function SiteFooter() {
             <Link
               href="/"
               prefetch={false}
-              className={`inline-flex min-h-11 items-center gap-2.5 text-[#173b57] ${interactionClass}`}
+              className={`inline-flex min-h-11 items-center gap-2.5 text-[color:var(--us-charcoal)] ${interactionClass}`}
             >
               <Image
                 src="/brand/logo.svg"
@@ -64,7 +64,7 @@ export default function SiteFooter() {
                 className="h-[34.14px] w-[110px] max-w-full object-fill sm:h-[36.77px] sm:w-[120px]"
               />
             </Link>
-            <p className="mt-2 max-w-sm text-[13px] leading-[1.6] text-[#405d72] lg:max-w-[280px]">
+            <p className="mt-2 max-w-sm text-[13px] leading-[1.6] text-[color:var(--us-text-muted)] lg:max-w-[280px]">
               Construction cost estimates, takeoffs, scheduling and planning
               support.
             </p>
@@ -72,7 +72,7 @@ export default function SiteFooter() {
 
           <nav
             aria-label="Footer navigation"
-            className="footer-nav min-w-0 border-t border-[#c8d7e2] pt-3 sm:border-0 sm:pt-0"
+            className="footer-nav min-w-0 border-t border-[var(--us-line)] pt-3 sm:border-0 sm:pt-0"
           >
             <FooterHeading>Quick links</FooterHeading>
             <ul className="footer-nav-list grid grid-cols-3 gap-x-2 gap-y-0.5 sm:gap-x-3">
@@ -92,7 +92,7 @@ export default function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="footer-contact min-w-0 border-t border-[#c8d7e2] pt-3 sm:border-0 sm:pt-0">
+          <div className="footer-contact min-w-0 border-t border-[var(--us-line)] pt-3 sm:border-0 sm:pt-0">
             <FooterHeading>Get in touch</FooterHeading>
             <address className="footer-contact-details space-y-0.5 not-italic">
               <a
@@ -103,7 +103,7 @@ export default function SiteFooter() {
                   size={15}
                   strokeWidth={1.8}
                   aria-hidden="true"
-                  className="shrink-0 text-[#235e8c]"
+                  className="shrink-0 text-[color:var(--us-green)]"
                 />
                 <span>+1 718-717-8306</span>
               </a>
@@ -115,7 +115,7 @@ export default function SiteFooter() {
                   size={15}
                   strokeWidth={1.8}
                   aria-hidden="true"
-                  className="shrink-0 text-[#235e8c]"
+                  className="shrink-0 text-[color:var(--us-green)]"
                 />
                 <span className="min-w-0 [overflow-wrap:anywhere]">
                   mf@usestimating.com
@@ -126,7 +126,7 @@ export default function SiteFooter() {
                   size={15}
                   strokeWidth={1.8}
                   aria-hidden="true"
-                  className="shrink-0 text-[#235e8c]"
+                  className="shrink-0 text-[color:var(--us-green)]"
                 />
                 <span>Valley Stream, New York</span>
               </div>
@@ -135,7 +135,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#c8d7e2] bg-[#dce6ee]">
+      <div className="border-t border-[var(--us-line)] bg-[var(--us-paper)]">
         <div className="shell-container footer-legal flex flex-wrap items-center justify-between gap-x-5 gap-y-0.5 py-2 text-[12px] leading-5">
           <p className="py-1">© {new Date().getFullYear()} US Estimating<span className="ml-2 whitespace-nowrap">{`v${packageInfo.version}`}</span></p>
           <div className="flex flex-wrap items-center gap-x-4">
@@ -157,7 +157,7 @@ export default function SiteFooter() {
                 size={13}
                 strokeWidth={1.8}
                 aria-hidden="true"
-                className="text-[#235e8c]"
+                className="text-[color:var(--us-green)]"
               />
             </a>
           </div>

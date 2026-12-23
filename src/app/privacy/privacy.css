@@ -1,6 +1,6 @@
 /* Editorial privacy layout: no cards, page-specific styles only. */
 .route-privacy .privacy-page {
-  --p-navy: #12334e;
+  --p-navy: var(--us-charcoal);
   --p-blue: #1f5b7f;
   --p-muted: #567185;
   --p-line: #dbe5ed;
@@ -32,7 +32,7 @@
 .route-privacy .privacy-breadcrumb { margin-bottom: 28px; }
 .route-privacy .privacy-hero-layout { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 32px; align-items: center; }
 .route-privacy .privacy-hero-copy { animation: privacy-copy-enter 620ms cubic-bezier(.16,.8,.24,1) both; }
-.route-privacy .privacy-kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--p-blue); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.route-privacy .privacy-kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--us-green-dark); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .route-privacy .privacy-hero h1 { font-size: clamp(36px,4.8vw,63px); font-weight: 800; letter-spacing: -.055em; line-height: 1.055; margin: 14px 0 18px; }
 .route-privacy .privacy-hero h1 span { color: var(--p-orange); }
 .route-privacy .privacy-intro { max-width: 640px; font-size: clamp(14px,1.24vw,16px); color: var(--p-muted); line-height: 1.75; }
@@ -77,7 +77,7 @@
 .route-privacy .privacy-contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 34px; padding: 25px 0 0; border-top: 2px solid var(--p-navy); }
 .route-privacy .privacy-contact h2 { font-size: clamp(22px,2.4vw,30px); letter-spacing: -.04em; margin: 6px 0 4px; }
 .route-privacy .privacy-contact p:not(.privacy-kicker) { font-size: 13px; color: var(--p-muted); }
-.route-privacy .privacy-contact a { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; color: #1d5b80; text-decoration: none; border-bottom: 2px solid #d78b48; padding-block: 10px 9px; white-space: nowrap; }
+.route-privacy .privacy-contact a { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; color: var(--us-green-dark); text-decoration: none; border-bottom: 2px solid #d78b48; padding-block: 10px 9px; white-space: nowrap; }
 .route-privacy .privacy-contact a svg:last-child { transition: transform 180ms ease; }
 .route-privacy .privacy-contact a:hover svg:last-child { transform: translate(3px,-3px); }
 .route-privacy .privacy-page a:focus-visible { outline: 3px solid #da914f; outline-offset: 3px; }

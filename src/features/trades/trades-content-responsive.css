@@ -4,19 +4,19 @@
  * Shared site navbar/hero/typography remain owned by the existing global CSS.
  */
 .tv12-page {
-  --tv12-ink: #163b54;
-  --tv12-body: #496477;
-  --tv12-stroke: #d2e1e9;
-  --tv12-orange: #a45119;
-  --tv12-focus: #c46b1e;
-  --tv12-tab-hover: #e4eff6;
-  --tv12-tab-hover-stroke: #477b9d;
+  --tv12-ink: var(--us-charcoal);
+  --tv12-body: var(--us-text-muted);
+  --tv12-stroke: var(--us-line);
+  --tv12-orange: var(--us-orange-ink);
+  --tv12-focus: var(--us-focus);
+  --tv12-tab-hover: var(--us-green-soft);
+  --tv12-tab-hover-stroke: var(--us-green);
   /* Match the header Get a Quote CTA (bg-[#f3a150]); use it as linework,
      not a solid fill, so the primary CTA retains visual priority. */
-  --tv12-quote-accent: #f3a150;
-  --tv12-tab-selected: #edf5f9;
-  --tv12-tab-selected-hover: #eaf3f7;
-  --tv12-tab-pressed: #e7f1f6;
+  --tv12-quote-accent: var(--us-orange);
+  --tv12-tab-selected: var(--us-orange-soft);
+  --tv12-tab-selected-hover: var(--us-warm-paper);
+  --tv12-tab-pressed: var(--us-orange-soft);
   --tv12-gutter: clamp(13px, 1.3vw, 18px);
 }
 
@@ -44,15 +44,15 @@
   min-height: 48px;
   padding: 0 3px 0 15px;
   gap: 9px;
-  border: 1px solid #b8cfde;
+  border: 1px solid var(--us-line);
   border-radius: 11px;
-  color: #346581;
+  color: var(--us-green-dark);
   background: #fff;
   transition: border-color .18s, box-shadow .18s;
 }
 .tv12-page .tv12-search:focus-within {
-  border-color: #477b9d;
-  box-shadow: 0 0 0 3px rgba(60,119,157,.15);
+  border-color: var(--us-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--us-green) 15%, transparent);
 }
 .tv12-page .tv12-search > svg { flex: none; }
 .tv12-page .tv12-search input {
@@ -74,7 +74,7 @@
 }
 .tv12-page .tv12-search input::-webkit-search-cancel-button,
 .tv12-page .tv12-search input::-webkit-search-decoration { display: none; -webkit-appearance: none; }
-.tv12-page .tv12-search input::placeholder { color: #526c7e; opacity: 1; }
+.tv12-page .tv12-search input::placeholder { color: var(--us-text-muted); opacity: 1; }
 .tv12-page .tv12-search-clear {
   display: grid;
   place-items: center;
@@ -85,10 +85,10 @@
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #2b536c;
+  color: var(--us-green-dark);
   cursor: pointer;
 }
-.tv12-page .tv12-search-clear:hover { background: #edf4f8; }
+.tv12-page .tv12-search-clear:hover { background: var(--us-green-soft); }
 .tv12-page .tv12-search-clear:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: -3px; }
 
 /* Scroll without overlay controls. Clipped next chip and passive dots reveal overflow.
@@ -140,8 +140,8 @@
   padding: 0 13px;
   border: 1px solid var(--tv12-stroke);
   border-radius: 10px;
-  color: #284f66;
-  background: #f7fafc;
+  color: var(--us-charcoal);
+  background: var(--us-paper);
   font-size: .9rem;
   font-weight: 670;
   white-space: nowrap;
@@ -155,10 +155,9 @@
   border-color: var(--tv12-quote-accent);
   color: var(--tv12-orange);
   background-color: var(--tv12-tab-selected);
-  /* Opaque blueprint lines stay visible without darkening at intersections.
-     The orange label retains contrast across the complete grid. */
-  background-image: linear-gradient(#dceaf3 1px, transparent 1px),
-    linear-gradient(90deg, #dceaf3 1px, transparent 1px);
+  /* The selected filter uses the warm drafting texture and existing orange emphasis. */
+  background-image: linear-gradient(var(--us-grid-orange) 1px, transparent 1px),
+    linear-gradient(90deg, var(--us-grid-orange) 1px, transparent 1px);
   background-size: 14px 14px;
   background-position: center;
   box-shadow: inset 0 0 0 1px var(--tv12-quote-accent);
@@ -184,7 +183,7 @@
   width: 7px;
   height: 7px;
   border-radius: 99px;
-  background: #b4c6d2;
+  background: var(--us-text-muted);
   transition: width .16s ease, background .16s ease;
 }
 .tv12-page .tv12-rail-dot.is-active {
@@ -292,7 +291,7 @@
   padding: 15px 17px 18px;
 }
 .tv12-page .tv12-card-category {
-  color: #50697b;
+  color: var(--us-text-muted);
   font-size: .74rem;
   line-height: 1.2;
   letter-spacing: .055em;
@@ -321,9 +320,9 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  border: 1px solid #dfebf0;
+  border: 1px solid var(--us-line);
   color: var(--tv12-orange);
-  background: #f5f9fb;
+  background: var(--us-paper);
   transition: color .18s, background .18s, transform .18s;
 }
 .tv12-page .tv12-card-detail {
@@ -339,11 +338,11 @@
 @media (hover:hover) and (pointer:fine) {
   .tv12-page .tv12-card:hover {
     transform: translateY(-3px);
-    border-color: #92b6c9;
+    border-color: var(--us-green);
     box-shadow: 0 12px 30px -18px rgba(15,55,77,.45);
   }
   .tv12-page .tv12-card:hover .tv12-card-title { text-decoration: underline; text-underline-offset: 3px; }
-  .tv12-page .tv12-card:hover .tv12-card-arrow { background: #faede2; transform: translate(2px,-2px); }
+  .tv12-page .tv12-card:hover .tv12-card-arrow { background: var(--us-orange-soft); transform: translate(2px,-2px); }
   .tv12-page .tv12-card:hover .tv12-image { transform: scale(1.018); }
 }
 .tv12-page .tv12-empty {
@@ -355,18 +354,18 @@
   flex-direction: column;
   align-items: center;
   gap: 9px;
-  border: 1px dashed #bed1dc;
+  border: 1px dashed var(--us-line);
   border-radius: 13px;
   color: var(--tv12-ink);
   text-align: center;
-  background: #f9fbfc;
+  background: var(--us-paper);
 }
 .tv12-page .tv12-empty p { color: var(--tv12-body); margin: 0; }
 .tv12-page .tv12-empty button {
   min-height: 44px;
   margin-top: 8px;
   padding: 0 15px;
-  border: 1px solid #b4cbda;
+  border: 1px solid var(--us-line);
   border-radius: 9px;
   background: #fff;
   color: var(--tv12-ink);
@@ -385,9 +384,10 @@
   gap: 16px 26px;
   margin-top: 30px;
   padding: 22px clamp(17px, 3vw, 30px);
-  border: 1px solid #d6e5ec;
+  border: 1px solid var(--us-line);
   border-radius: 14px;
-  background: #f5f9fb;
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
 }
 .tv12-page .tv12-bottom strong { color: var(--tv12-ink); font-size: 1.05rem; }
 .tv12-page .tv12-bottom p { margin: 5px 0 0; color: var(--tv12-body); font-size: .94rem; line-height: 1.45; }
@@ -400,14 +400,14 @@
   gap: 9px;
   padding: 0 18px;
   border-radius: 10px;
-  color: #fff;
-  background: #155071;
+  color: var(--us-charcoal);
+  background: var(--us-orange);
   font-weight: 730;
   text-decoration: none;
   transition: background .17s, transform .17s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 @media (hover:hover) and (pointer:fine) {
-  .tv12-page .tv12-bottom a:hover { background: #0e405e; transform: translateY(-1px); }
+  .tv12-page .tv12-bottom a:hover { background: var(--us-orange-hover); transform: translateY(-1px); }
 }
 
 @media (min-width: 640px) and (max-width: 1099px) {
@@ -533,14 +533,14 @@
   flex-wrap: wrap;
   gap: 9px;
   padding-top: 18px;
-  color: #526b7d;
+  color: var(--us-text-muted);
   font-size: 12px;
   line-height: 1.5;
 }
-.tv12-page .tv12-breadcrumbs a { color: #235e84; font-weight: 720; text-decoration: none; }
+.tv12-page .tv12-breadcrumbs a { color: var(--us-green-dark); font-weight: 720; text-decoration: none; }
 .tv12-page .tv12-breadcrumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.tv12-page .tv12-breadcrumbs [aria-current] { color: #173d59; font-weight: 760; }
-.tv12-page .tv12-breadcrumbs a:focus-visible { outline: 3px solid #a75220; outline-offset: 3px; border-radius: 2px; }
+.tv12-page .tv12-breadcrumbs [aria-current] { color: var(--us-charcoal); font-weight: 760; }
+.tv12-page .tv12-breadcrumbs a:focus-visible { outline: 3px solid var(--us-focus); outline-offset: 3px; border-radius: 2px; }
 @media (max-width: 680px) {
   .tv12-page .tv12-breadcrumbs { gap: 7px; padding-top: 12px; font-size: 11px; }
 }

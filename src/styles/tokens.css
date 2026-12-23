@@ -1,0 +1,29 @@
+/* US Estimating | approved color roles | single source of truth.
+   White, orange and green lead. Charcoal/navy support. Blue belongs to drawings.
+   Do not redefine these primitives inside route stylesheets. */
+:root {
+  --us-white: #ffffff;
+  --us-paper: #fafbf9;
+  --us-surface-soft: #f4f7f3;
+  --us-orange: #f18d42;
+  --us-orange-hover: #ff9d51;
+  --us-orange-soft: #fff4e9;
+  --us-green: #287a55;
+  --us-green-dark: #205e43;
+  --us-green-soft: #eaf5ee;
+  --us-charcoal: #242b2d;
+  --us-text-muted: #56635e;
+  --us-navy: #102c49;
+  --us-blueprint-blue: #1c507f;
+  --us-line: #dce5df;
+  --us-warm-paper: #fff9f2;
+  --us-orange-ink: #a34d17;
+  --us-cta-background: linear-gradient(var(--us-grid-orange) 1px, transparent 1px),
+    linear-gradient(90deg, var(--us-grid-orange) 1px, transparent 1px),
+    linear-gradient(112deg, var(--us-white), var(--us-warm-paper));
+  --us-cta-grid-size: 34px 34px, 34px 34px, 100% 100%;
+  --us-grid-orange: rgba(241, 141, 66, .105);
+  --us-focus: #a95716;
+  --us-dark-surface: #242b2d;
+  --us-dark-surface-deep: #202729;
+}

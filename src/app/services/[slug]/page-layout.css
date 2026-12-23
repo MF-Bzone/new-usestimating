@@ -5,10 +5,10 @@
     --deep: #0c233b;
     --blue: #1c507f;
     --blue-strong: #25649e;
-    --orange: #ff8c39;
+    --orange: var(--us-orange);
     --orange-deep: #cb551b;
-    --canvas: #f7f9fc;
-    --text: #152a3f;
+    --canvas: var(--us-paper);
+    --text: var(--us-charcoal);
     --muted: #62778a;
     --line: #dce5ed;
     --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
@@ -314,14 +314,14 @@
     font-size: clamp(43px, 5.35vw, 76px);
     line-height: 1.035;
     letter-spacing: -0.055em;
-    color: #102c49;
+    color: var(--us-charcoal);
     margin: 18px 0 22px;
     font-weight: 820;
     max-width: 730px;
     text-wrap: balance;
 }
 .route-service-detail .editorial-copy h1 em {
-    color: #1d659a;
+    color: var(--us-green-dark);
     font-style: normal;
 }
 .route-service-detail .editorial-copy > p {
@@ -337,7 +337,7 @@
     align-items: center;
     padding: 9px 0;
     border-bottom: 2px solid #e8a16c;
-    color: #145e92;
+    color: var(--us-green-dark);
     text-decoration: none;
     font-size: 12px;
     font-weight: 850;
@@ -375,7 +375,7 @@
     font-size: clamp(31px, 4.2vw, 51px);
     line-height: 1.11;
     letter-spacing: -0.044em;
-    color: #102c49;
+    color: var(--us-charcoal);
     margin: 14px 0 0;
     max-width: 630px;
 }
@@ -467,7 +467,7 @@
     font-size: 17px;
     line-height: 1.2;
     margin: 19px 0 10px;
-    color: #173b54;
+    color: var(--us-charcoal);
 }
 .route-service-detail .service-step-grid p {
     font-size: 12px;
@@ -506,7 +506,7 @@
     padding: 13px 15px;
     border: 1px solid #d7e5ee;
     border-radius: 8px;
-    color: #275a7f;
+    color: var(--us-green-dark);
     font-size: 12px;
     font-weight: 800;
     text-decoration: none;

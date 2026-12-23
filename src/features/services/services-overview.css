@@ -19,7 +19,7 @@
   font-size: var(--us-type-section, clamp(28px, 3vw, 39px));
   line-height: 1.13;
   letter-spacing: -.03em;
-  color: #163950;
+  color: var(--us-charcoal);
   max-width: 720px;
   text-wrap: balance;
 }
@@ -28,19 +28,19 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #4d697e;
+  color: var(--us-text-muted);
 }
 .route-services .sov-carousel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #cbdce7;
+  border: 1px solid var(--us-line);
   border-radius: 14px;
   background: #fff;
 }
 .route-services .sov-carousel-viewport {
   overflow: hidden;
   min-width: 0;
-  background: #f4f9fc;
+  background: var(--us-paper);
 }
 .route-services .sov-carousel-track {
   display: flex;
@@ -56,7 +56,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .88fr);
   min-height: 326px;
-  background: linear-gradient(110deg, #ffffff 9%, #f5fafc 78%, #edf6fa 100%);
+  background: linear-gradient(110deg, var(--us-white) 9%, var(--us-paper) 78%, var(--us-surface-soft) 100%);
 }
 .route-services .sov-slide-copy {
   position: relative;
@@ -71,14 +71,14 @@
 }
 .route-services .sov-slide-purpose {
   margin: 0 0 8px;
-  color: #a35319;
+  color: var(--us-orange-ink);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .035em;
 }
 .route-services .sov-slide-copy h3 {
   margin: 0;
-  color: #173b56;
+  color: var(--us-charcoal);
   font-size: clamp(25px, 2.4vw, 31px);
   letter-spacing: -.03em;
   line-height: 1.15;
@@ -88,7 +88,7 @@
 .route-services .sov-slide-description {
   max-width: 53ch;
   margin: 10px 0 0;
-  color: #4d6c81;
+  color: var(--us-text-muted);
   font-size: 15px;
   line-height: 1.5;
   text-wrap: pretty;
@@ -96,7 +96,7 @@
 .route-services .sov-slide-outputs { margin: 14px 0 12px; }
 .route-services .sov-slide-outputs > p {
   margin: 0 0 7px;
-  color: #244c64;
+  color: var(--us-charcoal);
   font-size: 12px;
   font-weight: 800;
 }
@@ -110,7 +110,7 @@
 .route-services .sov-slide-outputs li {
   position: relative;
   padding-left: 15px;
-  color: #506e81;
+  color: var(--us-text-muted);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -122,7 +122,7 @@
   top: .57em;
   left: 1px;
   border-radius: 50%;
-  background: #c87937;
+  background: var(--us-orange-ink);
 }
 .route-services .sov-slide-link {
   display: inline-flex;
@@ -132,7 +132,7 @@
   min-height: 44px;
   margin-top: auto;
   padding: 10px 16px;
-  background: #173e5b;
+  background: var(--us-green-dark);
   border-radius: 8px;
   color: #fff;
   text-decoration: none;
@@ -141,7 +141,7 @@
   line-height: 1.3;
   transition: background-color 180ms ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
-.route-services .sov-slide-link:hover { background: #245c7e; }
+.route-services .sov-slide-link:hover { background: var(--us-green); }
 .route-services .sov-slide-artwork {
   grid-column: 2;
   grid-row: 1;
@@ -178,7 +178,7 @@
   align-items: center;
   padding: 7px 13px;
   min-height: 56px;
-  border-top: 1px solid #e0eaf0;
+  border-top: 1px solid var(--us-line);
   background: #fff;
 }
 .route-services .sov-carousel-arrow {
@@ -186,18 +186,18 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border: 1px solid #d1e0e8;
+  border: 1px solid var(--us-line);
   border-radius: 8px;
-  background: #f8fbfd;
-  color: #1f516f;
+  background: var(--us-paper);
+  color: var(--us-green-dark);
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .route-services .sov-carousel-arrow:last-child { justify-self: end; }
 @media (hover: hover) and (pointer: fine) {
-  .route-services .sov-carousel-arrow:hover { background: #eaf3f8; border-color: #9bb9cc; }
+  .route-services .sov-carousel-arrow:hover { background: var(--us-green-soft); border-color: var(--us-green); }
 }
-.route-services .sov-carousel-arrow:active { background: #dcebf3; border-color: #9bb9cc; }
+.route-services .sov-carousel-arrow:active { background: var(--us-green-soft); border-color: var(--us-green); }
 .route-services .sov-carousel-dots {
   min-width: 0;
   display: flex;
@@ -220,17 +220,17 @@
   width: 8px;
   height: 8px;
   border-radius: 20px;
-  background: #718b9b;
+  background: var(--us-text-muted);
   transition: background-color 220ms ease, width 260ms ease;
 }
-.route-services .sov-carousel-dot.is-active span { width: 23px; background: #a35319; }
+.route-services .sov-carousel-dot.is-active span { width: 23px; background: var(--us-orange-ink); }
 @media (hover: hover) and (pointer: fine) {
-  .route-services .sov-carousel-dot:not(.is-active):hover span { background: #285e80; }
+  .route-services .sov-carousel-dot:not(.is-active):hover span { background: var(--us-green-dark); }
 }
 .route-services .sov-carousel-arrow:focus-visible,
 .route-services .sov-carousel-dot:focus-visible,
 .route-services .sov-slide-link:focus-visible {
-  outline: 3px solid #2876a2;
+  outline: 3px solid var(--us-focus);
   outline-offset: 2px;
 }
 .route-services .sov-visually-hidden {
@@ -293,7 +293,7 @@
     padding: 8px 0;
     border-radius: 0;
     background: transparent;
-    color: #1b5678;
+    color: var(--us-green-dark);
     font-size: 14px;
     font-weight: 750;
     text-decoration: underline;
@@ -304,7 +304,7 @@
   .route-services .sov-slide-link:hover,
   .route-services .sov-slide-link:focus-visible {
     background: transparent;
-    color: #a35319;
+    color: var(--us-orange-ink);
   }
   .route-services .sov-slide-link svg { flex: none; width: 16px; height: 16px; }
   .route-services .sov-carousel-track { transition-duration: 530ms; }
@@ -327,13 +327,13 @@
   padding: 22px 0 !important;
   grid-template-columns: 36px minmax(0, 1fr) !important;
   column-gap: 14px !important; row-gap: 6px !important;
-  border: 0; border-top: 1px solid #cddce5; border-radius: 0;
+  border: 0; border-top: 1px solid var(--us-line); border-radius: 0;
   background: transparent; box-shadow: none; transition: none;
 }
-.route-services .services-additional .cap-icon { width: 32px; height: 32px; border: 0; border-radius: 0; background: transparent; color: #285e80; }
+.route-services .services-additional .cap-icon { width: 32px; height: 32px; border: 0; border-radius: 0; background: transparent; color: var(--us-green-dark); }
 .route-services .services-additional .cap-icon svg { width: 24px; height: 24px; }
 .route-services .services-additional .cap-row h3 { margin: 0; line-height: 1.35 !important; overflow-wrap: anywhere; }
-.route-services .services-additional .cap-row p { color: #526b7d; margin: 0; }
+.route-services .services-additional .cap-row p { color: var(--us-text-muted); margin: 0; }
 .route-services .trade-teaser-visual { transform: none; box-shadow: 0 12px 25px rgba(18,61,94,.055); }
 @media (max-width: 620px) {
   .route-services .services-additional { padding-block: 40px; }
@@ -356,8 +356,8 @@
   .route-services .trade-teaser-visual { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
   .route-services .trade-teaser-visual > .teaser-header { padding-bottom: 12px; }
   .route-services .trade-teaser-visual > div:not(.teaser-header):not(.teaser-footer) { padding: 12px 0; gap: 3px 10px; }
-  .route-services .trade-teaser-visual > div > small { font-size: 13px; color: #526b7d; }
-  .route-services .trade-teaser-visual .teaser-footer { margin: 16px 0 0; padding: 0; color: #315e7e; background: transparent; font-size: 13px; }
+  .route-services .trade-teaser-visual > div > small { font-size: 13px; color: var(--us-text-muted); }
+  .route-services .trade-teaser-visual .teaser-footer { margin: 16px 0 0; padding: 0; color: var(--us-green-dark); background: transparent; font-size: 13px; }
   .route-services .service-close { padding-bottom: 40px; }
   .route-services .service-close .service-close-panel { gap: 20px; padding: 26px 22px; }
 }
@@ -371,7 +371,7 @@
     width: 100%;
     padding-block: 12px;
     margin-block: 12px 6px;
-    border-top: 1px solid #d7e4eb;
+    border-top: 1px solid var(--us-line);
   }
   .route-services .sov-slide-outputs > p { font-size: 13px; }
   .route-services .sov-slide-outputs li { font-size: 14px; line-height: 1.5; }

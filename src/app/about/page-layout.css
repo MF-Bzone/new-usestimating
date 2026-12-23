@@ -7,10 +7,10 @@
   --deep: #0c233b;
   --blue: #1c507f;
   --blue-strong: #25649e;
-  --orange: #ff8c39;
+  --orange: var(--us-orange);
   --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
+  --canvas: var(--us-paper);
+  --text: var(--us-charcoal);
   --muted: #62778a;
   --line: #dce5ed;
   --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
@@ -147,7 +147,7 @@
 
 .route-about .intro-copy h1 em {
   font-style: normal;
-  color: var(--blue);
+  color: var(--us-green-dark);
 }
 
 .route-about .intro-rule::before {
@@ -171,7 +171,7 @@
 
 .route-about .audience-line strong {
   font-size: 15px;
-  color: #29455b;
+  color: var(--us-charcoal);
 }
 
 .route-about .section-head h2 {
@@ -191,7 +191,7 @@
 
 .route-about .format-row strong {
   display: block;
-  color: #29465a;
+  color: var(--us-charcoal);
   font-size: 13px;
 }
 
@@ -1306,7 +1306,7 @@
   font-size: 14px;
   line-height: 1.35;
   font-weight: 850;
-  color: #193f5a;
+  color: var(--us-charcoal);
 }
 
 .route-about .format-title > span {
@@ -1549,7 +1549,7 @@
   line-height: 1.25 !important;
   font-weight: 850 !important;
   letter-spacing: -0.012em;
-  color: #173f59 !important;
+  color: var(--us-charcoal) !important;
 }
 
 .route-about .tools-panel .tools-grid--brands .tool-brand-copy small {

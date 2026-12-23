@@ -7,10 +7,10 @@
   --deep: #0c233b;
   --blue: #1c507f;
   --blue-strong: #25649e;
-  --orange: #ff8c39;
+  --orange: var(--us-orange);
   --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
+  --canvas: var(--us-paper);
+  --text: var(--us-charcoal);
   --muted: #62778a;
   --line: #dce5ed;
   --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
@@ -468,7 +468,7 @@
   font-size: clamp(43px, 4.7vw, 68px);
   letter-spacing: -0.034em;
   line-height: 1.035;
-  color: #13354e;
+  color: var(--us-charcoal);
   font-weight: 850;
   margin: 0 0 18px;
 }
@@ -481,7 +481,7 @@
 .route-trades .tv6-hero p {
   max-width: 500px;
   font-size: 15px;
-  color: #617e90;
+  color: var(--us-text-muted);
   line-height: 1.68;
   margin: 0 0 23px;
 }
@@ -493,7 +493,7 @@
 
 .route-trades .tv6-bar h2 {
   font-size: clamp(27px, 2.8vw, 39px);
-  color: #173a52;
+  color: var(--us-charcoal);
   font-weight: 800;
   letter-spacing: -0.026em;
   line-height: 1.15;
@@ -502,7 +502,7 @@
 
 .route-trades .tv6-bar p {
   font-size: 13px;
-  color: #6a8496;
+  color: var(--us-text-muted);
   margin: 0;
 }
 
@@ -514,7 +514,7 @@
 .route-trades .tv6-section-heading h3 {
   font-size: 25px;
   line-height: 1.1;
-  color: #163d57;
+  color: var(--us-charcoal);
   font-weight: 850;
   margin: 0 0 6px;
 }

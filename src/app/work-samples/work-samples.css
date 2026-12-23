@@ -83,7 +83,7 @@
   letter-spacing: 0.15em;
 }
 .route-work-samples .ws-hero h1 {
-  color: var(--ws-navy);
+  color: var(--us-charcoal);
   font-size: clamp(35px, 4.4vw, 59px);
   letter-spacing: -0.05em;
   font-weight: 800;
@@ -104,7 +104,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--ws-blue);
+  color: var(--us-green-dark);
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
@@ -150,7 +150,7 @@
   font-size: clamp(24px, 2.3vw, 31px);
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--ws-navy);
+  color: var(--us-charcoal);
   margin-top: 6px;
 }
 .route-work-samples .ws-workspace-heading > p {
@@ -186,7 +186,7 @@
 }
 .route-work-samples .ws-library-heading h3 {
   font-size: 16px;
-  color: var(--ws-navy);
+  color: var(--us-charcoal);
   font-weight: 800;
 }
 .route-work-samples .ws-library-heading p {
@@ -329,7 +329,7 @@
   font-size: 12.3px;
   line-height: 1.3;
   font-weight: 800;
-  color: #234761;
+  color: var(--us-charcoal);
 }
 .route-work-samples .ws-library-item small {
   display: -webkit-box;
@@ -381,7 +381,7 @@
   letter-spacing: 0.13em;
 }
 .route-work-samples .ws-viewer-heading h3 {
-  color: var(--ws-navy);
+  color: var(--us-charcoal);
   font-size: clamp(20px, 2vw, 26px);
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -627,9 +627,11 @@
   margin: 12px 0 0 !important;
 }
 .route-work-samples .ws-closing {
-  background: linear-gradient(107deg, #103553, #0b2740);
+  border-top: 1px solid var(--us-line);
+  background: var(--us-cta-background);
+  background-size: var(--us-cta-grid-size);
   padding: 43px 0;
-  color: white;
+  color: var(--us-charcoal);
 }
 .route-work-samples .ws-closing-inner {
   display: flex;
@@ -638,7 +640,7 @@
   gap: 26px;
 }
 .route-work-samples .ws-closing .ws-eyebrow {
-  color: #b4d4e7;
+  color: var(--us-green-dark);
 }
 .route-work-samples .ws-closing h2 {
   font-size: clamp(23px, 2.7vw, 32px);
@@ -646,7 +648,7 @@
   letter-spacing: -0.035em;
 }
 .route-work-samples .ws-closing p:last-child {
-  color: #cbdae5;
+  color: var(--us-text-muted);
   font-size: 13px;
 }
 .route-work-samples .ws-closing a {
@@ -721,7 +723,7 @@
 .route-work-samples .ws-dialog-header h2 {
   font-size: 17px;
   font-weight: 800;
-  color: var(--ws-navy);
+  color: var(--us-charcoal);
 }
 .route-work-samples .ws-dialog-header p {
   font-size: 11px;

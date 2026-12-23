@@ -8,13 +8,13 @@
   --blue: #1c507f;
   --blue-strong: #25649e;
   --blue-soft: #eaf3f9;
-  --orange: #ff8c39;
+  --orange: var(--us-orange);
   --orange-light: #ffb966;
   --orange-deep: #cb551b;
-  --green: #29816c;
+  --green: var(--us-green);
   --paper: #ffffff;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
+  --canvas: var(--us-paper);
+  --text: var(--us-charcoal);
   --muted: #62778a;
   --line: #dce5ed;
   --shadow: 0 24px 70px rgba(16, 44, 73, 0.11);
@@ -405,7 +405,7 @@
 }
 
 .route-quote .inner-hero h1 span {
-  color: var(--blue);
+  color: var(--us-charcoal);
 }
 
 .route-quote .inner-hero h1 em {
@@ -436,7 +436,7 @@
 .route-quote .field label {
   font-size: 12px;
   font-weight: 800;
-  color: #30495e;
+  color: var(--us-charcoal);
   display: block;
 }
 
@@ -1153,8 +1153,8 @@
   height: 100%;
   width: 47%;
   background-image:
-    linear-gradient(#b2d5ea18 1px, transparent 1px),
-    linear-gradient(90deg, #b2d5ea18 1px, transparent 1px);
+    linear-gradient(rgba(28, 80, 127, .095) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 80, 127, .095) 1px, transparent 1px);
   background-size: 30px 30px;
   transform: skewX(-13deg);
   z-index: -1;
@@ -1172,21 +1172,21 @@
 
 .route-quote .inner-hero .design-breadcrumb,
 .route-quote .inner-hero .design-breadcrumb a {
-  color: #bed6e6;
+  color: var(--us-green-dark);
 }
 
 .route-quote .inner-hero .eyebrow {
-  color: #ffb57d !important;
+  color: var(--us-green-dark) !important;
 }
 
 .route-quote .inner-hero h1 {
-  color: #fff !important;
+  color: var(--us-charcoal) !important;
   max-width: 770px !important;
   letter-spacing: -0.045em;
 }
 
 .route-quote .inner-hero p {
-  color: #cfe3f0 !important;
+  color: var(--us-text-muted) !important;
   max-width: 660px !important;
   font-size: clamp(14px, 1.2vw, 17px) !important;
   line-height: 1.68;
@@ -1199,7 +1199,7 @@
 
 .route-quote .quote-prep strong {
   display: block;
-  color: #fff;
+  color: var(--us-charcoal);
   font-size: 13px;
   font-weight: 800;
   line-height: 1.35;
@@ -1207,7 +1207,7 @@
 
 .route-quote .quote-prep small {
   display: block;
-  color: #c8dce8;
+  color: var(--us-text-muted);
   font-size: 12px;
   line-height: 1.5;
   margin-top: 3px;
@@ -1237,7 +1237,7 @@
   font-size: clamp(25px, 2.7vw, 36px) !important;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: #123452;
+  color: var(--us-charcoal);
   margin: 0 0 8px !important;
 }
 
@@ -1419,7 +1419,7 @@
 
 .route-quote .inner-hero .design-breadcrumb [aria-current="page"],
 .route-quote .inner-hero .design-breadcrumb span:last-child {
-  color: #e1edf6 !important;
+  color: var(--us-charcoal) !important;
 }
 
 .route-quote .quote-layout .form-panel {
@@ -1551,7 +1551,7 @@
   }
 
   .route-quote .wizard-progress-top strong {
-    color: #113958;
+    color: var(--us-charcoal);
     font-size: 16px;
     letter-spacing: -0.015em;
   }

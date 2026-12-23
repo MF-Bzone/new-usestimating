@@ -8,13 +8,13 @@
   --blue: #1c507f;
   --blue-strong: #25649e;
   --blue-soft: #eaf3f9;
-  --orange: #ff8c39;
+  --orange: var(--us-orange);
   --orange-light: #ffb966;
   --orange-deep: #cb551b;
-  --green: #29816c;
+  --green: var(--us-green);
   --paper: #ffffff;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
+  --canvas: var(--us-paper);
+  --text: var(--us-charcoal);
   --muted: #62778a;
   --line: #dce5ed;
   --shadow: 0 24px 70px rgba(16, 44, 73, 0.11);
@@ -402,7 +402,7 @@
 }
 
 .route-contact .inner-hero h1 span {
-  color: var(--blue);
+  color: var(--us-charcoal);
 }
 
 .route-contact .inner-hero h1 em {
@@ -442,7 +442,7 @@
 
 .route-contact .method-content strong {
   font-size: 14px;
-  color: var(--navy);
+  color: var(--us-charcoal);
   font-weight: 800;
   overflow-wrap: anywhere;
   display: block;
