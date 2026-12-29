@@ -1090,7 +1090,13 @@
   .route-home .pathway:nth-of-type(2n/**/+1) {
     border-left: 0;
   }
+}
 
+/* Share the existing static story treatment with short desktop viewports
+   and reduced-motion users, without changing the mobile breakpoints. */
+@media (max-width: 870px), (max-height: 519px),
+  (max-width: 1100px) and (max-height: 620px),
+  (prefers-reduced-motion: reduce) {
   .route-home .story-mobile::before {
     content: "";
     position: absolute;
@@ -2282,5 +2288,89 @@
 @media (min-width: 2300px) {
   .route-home .services .home-service-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Short desktop windows: keep the pinned story within the visible viewport.
+   Use separate grid rows for the chapter and action instead of overlapping
+   absolute-positioned blocks. The approved full-height layout is unchanged.
+   The static story rules above handle windows that cannot fit this layout. */
+@media (min-width: 871px) and (max-height: 700px) {
+  .route-home.home .story-sticky {
+    min-height: 0;
+    height: calc(100svh - var(--header-height));
+  }
+
+  .route-home.home .story-main {
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 14px;
+    column-gap: clamp(20px, 4vw, 70px);
+    padding-block: clamp(16px, 3.5svh, 24px);
+  }
+
+  .route-home.home .story-topline {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  .route-home.home .story-copy-zone {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    row-gap: clamp(12px, 2.4svh, 18px);
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .route-home.home .story-chapter {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+  }
+
+  .route-home.home .story-number {
+    margin-bottom: clamp(10px, 2svh, 16px);
+  }
+
+  .route-home.home .story-chapter h2 {
+    font-size: clamp(38px, min(4.7vw, 9svh), 62px);
+    margin-bottom: clamp(10px, 2svh, 16px);
+  }
+
+  .route-home.home .story-chapter p {
+    margin: 0;
+    font-size: clamp(14px, 1.2vw, 17px);
+    line-height: 1.55;
+  }
+
+  .route-home.home .story-permanent-action {
+    position: relative;
+    grid-area: 2 / 1;
+    inset: auto;
+  }
+
+  .route-home.home .story-visual-zone {
+    height: 100%;
+    min-height: 0;
+    max-height: min(60svh, 100%);
+  }
+}
+
+@media (min-width: 871px) and (max-height: 519px),
+  (min-width: 871px) and (max-width: 1100px) and (max-height: 620px),
+  (min-width: 871px) and (prefers-reduced-motion: reduce) {
+  .route-home.home .story-mobile {
+    padding-block: clamp(28px, 6svh, 54px);
+  }
+
+  .route-home.home .story-mobile h2 {
+    font-size: clamp(34px, 3.2vw, 48px);
+    margin-bottom: 24px;
+  }
+
+  .route-home.home .story-mobile-steps article {
+    min-width: 0;
+    min-height: 0;
+    padding: 18px;
   }
 }

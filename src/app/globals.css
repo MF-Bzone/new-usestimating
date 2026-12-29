@@ -2016,8 +2016,14 @@ img {
     border-top: 1px solid #e1eaf0;
     padding: 19px 12px 23px;
   }
+}
 
-  .route-home .story-sequence {
+/* The non-pinned story is also used when a desktop viewport is too short
+   to safely contain the animated chapter and its action. */
+@media (max-width: 870px), (max-height: 519px),
+  (max-width: 1100px) and (max-height: 620px),
+  (prefers-reduced-motion: reduce) {
+  .route-home.home .story-sequence {
     height: auto;
     min-height: 0;
   }

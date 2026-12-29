@@ -59,6 +59,7 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
         ? root.querySelector<HTMLElement>("[data-scroll-story]")
         : null;
     const hero = story ? root.querySelector<HTMLElement>(".hero") : null;
+    const sticky = story?.querySelector<HTMLElement>(".story-sticky");
     const narrowViewport = window.matchMedia("(max-width: 870px)");
     let frame = 0;
     const chapters = story
@@ -82,14 +83,21 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
         return;
       }
 
-      const viewportHeight = window.innerHeight;
       const heroProgress = clamp(
         (window.scrollY - hero.offsetTop) / Math.max(hero.offsetHeight, 1),
       );
 
+      // A hidden sticky panel means CSS selected the non-pinned story.
+      // Keep the hero behavior, but skip the chapter animation in that mode.
+      if (!sticky || !sticky.offsetHeight) {
+        write(hero, "--hero-p", heroProgress);
+        return;
+      }
+
       const rect = story.getBoundingClientRect();
-      const range = Math.max(story.offsetHeight - viewportHeight, 1);
-      const progress = clamp(-rect.top / range);
+      const stickyTop = Number.parseFloat(getComputedStyle(sticky).top) || 0;
+      const range = Math.max(story.offsetHeight - sticky.offsetHeight, 1);
+      const progress = clamp((stickyTop - rect.top) / range);
       const firstStage = clamp((0.38 - progress) / 0.16);
       const secondStage =
         clamp((progress - 0.2) / 0.18) * clamp((0.82 - progress) / 0.18);
