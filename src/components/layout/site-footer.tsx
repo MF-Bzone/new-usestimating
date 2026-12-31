@@ -139,7 +139,7 @@ export default function SiteFooter() {
         <div className="shell-container footer-legal grid items-center gap-x-5 gap-y-0.5 py-2 text-[12px] leading-5 sm:grid-cols-[1fr_auto_1fr]">
           <p className="py-1">© {new Date().getFullYear()} US Estimating<span className="ml-2 whitespace-nowrap">{`v${packageInfo.version}`}</span></p>
           <p className="footer-credit justify-self-center py-1 text-center text-sm font-semibold text-[color:var(--us-green-dark)]">
-            Designed by <strong className="text-base font-bold text-[color:var(--us-orange-ink)]">MF BZone</strong>
+            Developed by <strong className="text-base font-bold text-[color:var(--us-orange-ink)]">MF BZone</strong>
           </p>
           <div className="flex flex-wrap items-center gap-x-4 sm:justify-self-end">
             <Link
