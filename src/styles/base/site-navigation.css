@@ -217,8 +217,8 @@
   .global-footer .footer-contact-details > div { min-height: 32px; }
   .global-footer .footer-contact-details svg { width: 18px; height: 18px; }
   .global-footer .footer-contact-details span { min-width: 0; overflow-wrap: anywhere; }
-  .global-footer .footer-legal { display: grid; justify-content: start; gap: 0; padding-block: 8px; }
-  .global-footer .footer-legal p { font-size: 13px; }
+  .global-footer .footer-legal { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 8px; }
+  .global-footer .footer-legal p:not(.footer-credit) { font-size: 13px; }
   .global-footer .footer-legal a { font-size: 14px; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
