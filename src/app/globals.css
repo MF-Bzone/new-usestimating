@@ -12,11 +12,24 @@
 
 :root {
   color-scheme: light;
-  /* Keep the existing composition through 1536px, then widen visual layouts. */
-  --site-wide-growth: clamp(0px, calc((100vw - 1536px) * 0.28), 360px);
+  /* Let the page shell grow with available width, independently of window height. */
+  --site-wide-growth: calc(
+    clamp(0px, (100vw - 1536px) * 1.15, 442px) +
+    clamp(0px, (100vw - 1920px) * 0.5, 900px)
+  );
+  --site-editorial-growth: min(var(--site-wide-growth), 300px);
   --site-hero-extra: clamp(0px, calc((100vw - 1920px) * 0.38), 710px);
   --site-grid-extra: clamp(0px, calc((100vw - 1920px) * 0.45), 850px);
   --site-workspace-extra: clamp(0px, calc((100vw - 1920px) * 0.53), 1000px);
+}
+
+/* Route wrappers already declare their own fluid width. Tailwind's container
+   utility otherwise caps them at 1536px, even when the route width grows. */
+@media (width > 1536px) {
+  :is(.route-home, .route-about, .route-contact, .route-quote,
+      .route-services, .route-service-detail, .route-testimonials) .container {
+    max-width: none;
+  }
 }
 
 html {
@@ -148,7 +161,7 @@ img {
 }
 
 .route-about .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-wide-growth)), calc(100% - 80px));
   margin-inline: auto;
 }
 
@@ -677,7 +690,7 @@ img {
 }
 
 .route-contact .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-editorial-growth)), calc(100% - 80px));
   margin: auto;
 }
 
@@ -2654,7 +2667,7 @@ img {
 }
 
 .route-quote .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-editorial-growth)), calc(100% - 80px));
   margin: auto;
 }
 
@@ -3473,7 +3486,7 @@ img {
 
 .route-quote .quote-layout {
   gap: clamp(24px, 3.3vw, 48px) !important;
-  max-width: 1280px !important;
+  max-width: calc(1280px + var(--site-editorial-growth)) !important;
   align-items: start !important;
 }
 
@@ -3617,7 +3630,7 @@ img {
 }
 
 .route-service-detail .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-wide-growth)), calc(100% - 80px));
   margin-inline: auto;
 }
 
@@ -3782,7 +3795,7 @@ img {
 }
 
 .route-service-detail .container {
-  width: min(1176px, calc(100% - 80px));
+  width: min(calc(1176px + var(--site-wide-growth)), calc(100% - 80px));
   margin-left: auto;
   margin-right: auto;
 }
@@ -4583,7 +4596,7 @@ img {
 }
 
 .route-testimonials .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-wide-growth)), calc(100% - 80px));
   margin-inline: auto;
 }
 

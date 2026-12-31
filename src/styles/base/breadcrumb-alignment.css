@@ -32,7 +32,7 @@ html {
 }
 
 :root {
-  --site-breadcrumb-gutter: max(40px, calc((100cqi - 1180px) / 2));
+  --site-breadcrumb-gutter: max(40px, calc((100cqi - 1180px - var(--site-wide-growth)) / 2));
 }
 
 @media (max-width: 870px) {
@@ -55,7 +55,7 @@ html {
 .route-work-samples .ws-hero-inner .ws-hero-copy { align-self: start; }
 
 :is(.route-projects, .route-trades) {
-  --site-crumb-local-gutter: max(42px, calc((100cqi - 1280px) / 2));
+  --site-crumb-local-gutter: max(42px, calc((100cqi - 1280px - var(--site-wide-growth)) / 2));
 }
 
 @media (max-width: 1050px) {
@@ -66,13 +66,20 @@ html {
   :is(.route-projects, .route-trades) { --site-crumb-local-gutter: 15px; }
 }
 
-.route-trade-detail { --site-crumb-local-gutter: max(36px, calc((100cqi - 1280px) / 2)); }
+.route-trade-detail { --site-crumb-local-gutter: max(36px, calc((100cqi - 1280px - var(--site-wide-growth)) / 2)); }
 
 @media (max-width: 680px) {
   .route-trade-detail { --site-crumb-local-gutter: 18px; }
 }
 
-.route-privacy { --site-crumb-local-gutter: max(30px, calc((100cqi - 1150px) / 2)); }
+.route-privacy { --site-crumb-local-gutter: max(30px, calc((100cqi - 1150px - var(--site-editorial-growth)) / 2)); }
+
+@media (width > 1536px) {
+  .route-privacy {
+    /* Keep the trail with the deliberately narrower policy, not in its gutter. */
+    --site-breadcrumb-gutter: var(--site-crumb-local-gutter);
+  }
+}
 
 @media (max-width: 850px) {
   .route-privacy { --site-crumb-local-gutter: 22px; }
@@ -82,7 +89,7 @@ html {
   .route-privacy { --site-crumb-local-gutter: 18px; }
 }
 
-.route-work-samples { --site-crumb-local-gutter: max(32px, calc((100cqi - 1170px) / 2)); }
+.route-work-samples { --site-crumb-local-gutter: max(32px, calc((100cqi - 1170px - var(--site-wide-growth) - var(--site-hero-extra) * .45) / 2)); }
 
 @media (max-width: 760px) {
   .route-work-samples { --site-crumb-local-gutter: 22px; }

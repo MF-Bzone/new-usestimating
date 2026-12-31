@@ -467,7 +467,7 @@
 }
 
 .route-testimonials {
-  --site-crumb-local-gutter: max(40px, calc((100cqi - 1180px) / 2));
+  --site-crumb-local-gutter: max(40px, calc((100cqi - 1180px - var(--site-wide-growth)) / 2));
 }
 
 @media (max-width: 820px) {

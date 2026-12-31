@@ -1000,7 +1000,7 @@
     }
 }
 .route-service-detail {
-    --site-crumb-local-gutter: max(40px, calc((100cqi - 1176px) / 2));
+    --site-crumb-local-gutter: max(40px, calc((100cqi - 1176px - var(--site-wide-growth)) / 2));
 }
 @media (max-width: 870px) {
     .route-service-detail {

@@ -21,7 +21,7 @@
 }
 
 .tv12-page .tv12-directory .tv6-wrap {
-  max-width: 1480px;
+  max-width: calc(1480px + var(--site-wide-growth));
   min-width: 0;
 }
 .tv12-page .tv12-bar {
@@ -243,7 +243,7 @@
   justify-content: start;
   gap: var(--tv12-gutter);
   width: 100%;
-  max-width: 1296px;
+  max-width: calc(1296px + var(--site-wide-growth) + var(--site-grid-extra));
   min-width: 0;
   margin-inline: 0;
 }
@@ -553,10 +553,6 @@
   .route-trades .tv12-page .tv12-directory .tv6-wrap {
     width: min(calc(1280px + var(--site-wide-growth) + var(--site-grid-extra)), calc(100% - 84px));
     max-width: none;
-  }
-
-  .tv12-page .tv12-material-grid {
-    max-width: calc(1296px + var(--site-grid-extra));
   }
 }
 

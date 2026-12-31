@@ -26,7 +26,7 @@
   width: min(calc(1170px + var(--ws-wrap-growth, 0px)), calc(100% - 64px));
   margin-inline: auto;
 }
-.route-work-samples :is(.ws-hero-inner, .ws-work-area > .ws-wrap) {
+.route-work-samples :is(.ws-hero-inner, .ws-work-area > .ws-wrap, .ws-closing-inner) {
   --ws-wrap-growth: var(--site-wide-growth);
 }
 .route-work-samples .ws-sr-only {

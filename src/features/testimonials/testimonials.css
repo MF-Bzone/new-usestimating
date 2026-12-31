@@ -24,7 +24,7 @@
 }
 .testimonials-page :where(h1, h2, h3, p) { margin: 0; }
 .testimonials-page .utr-container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-wide-growth)), calc(100% - 80px));
   margin-inline: auto;
 }
 .testimonials-page a { text-decoration: none; }

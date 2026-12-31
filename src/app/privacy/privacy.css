@@ -10,7 +10,7 @@
 }
 .route-privacy .privacy-page * { box-sizing: border-box; }
 .route-privacy .privacy-page :is(h1,h2,h3,p) { margin: 0; }
-.route-privacy .privacy-wrap { width: min(1150px, calc(100% - 60px)); margin-inline: auto; }
+.route-privacy .privacy-wrap { width: min(calc(1150px + var(--site-editorial-growth)), calc(100% - 60px)); margin-inline: auto; }
 .route-privacy .privacy-hero {
   position: relative;
   overflow: hidden;
