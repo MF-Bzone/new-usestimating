@@ -1403,19 +1403,16 @@
   pointer-events: none;
 }
 
+.route-home .estimating-proof-art picture {
+  position: absolute;
+  inset: clamp(14px, 2.5%, 22px);
+}
+
 .route-home .estimating-proof-art img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  position: absolute;
-  inset: 0;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.route-home .estimating-proof:hover img {
-  transform: scale(1.022);
+  object-fit: contain;
 }
 
 .route-home .estimating-proof-copy:after {
@@ -1567,10 +1564,6 @@
   inset: 2px 0 28px 23px;
 }
 
-.route-home .estimating-proof-art img {
-  object-fit: cover;
-}
-
 .route-home .estimating-proof-copy::after {
   content: none !important;
 }
@@ -1655,6 +1648,40 @@
   color: #166c83;
 }
 
+@media (min-width: 621px) {
+  .route-home .story-mobile-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .route-home .story-mobile-art,
+  .route-home .story-mobile-register {
+    aspect-ratio: 9 / 7;
+  }
+
+  .route-home .story-mobile-art picture {
+    display: block;
+    height: 100%;
+  }
+
+  .route-home .story-mobile-art img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .route-home .story-mobile-register {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .route-home .story-mobile-register > div {
+    flex: 1;
+    align-items: center;
+    padding-block: 4px;
+  }
+}
+
 @media (max-width: 870px) {
   .route-home .story-mobile-steps article {
     min-height: 0;
@@ -1729,22 +1756,6 @@
   .route-home .story-spreadsheet {
     transform: none !important;
   }
-}
-
-.route-home .estimating-proof-art img {
-  position: relative !important;
-  inset: auto !important;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
-}
-
-.route-home .estimating-proof:hover img {
-  transform: none !important;
 }
 
 .route-home .samples::before {
@@ -2213,15 +2224,6 @@
 .route-home .process-flow .process-step h3,
 .route-home .process-flow .process-step p {
   z-index: 1;
-}
-
-.route-home .estimating-proof-art img {
-  object-fit: contain !important;
-  transform: none !important;
-}
-
-.route-home .estimating-proof:hover .estimating-proof-art img {
-  transform: none !important;
 }
 
 @media (max-width: 900px) {
